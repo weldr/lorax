@@ -346,7 +346,7 @@ runcmd chroot ${root} find /boot \! -name "vmlinuz*" \
 ## (broken systemd service links lead to confusing noise at boot)
 ## NOTE: not checking /var because we want to keep /var/run
 ## NOTE: Excluding /etc/mtab which links to /proc/self/mounts for systemd
-runcmd chroot ${root} find -L /etc /usr -xdev -type l -and \! -name "mtab" \
+runcmd chroot ${root} find -P /etc /usr -xdev -xtype l -and \! -name "mtab" \
                 -printf "removing broken symbolic link %p -> %l\n" -delete
 
 ## Remove compiled python files, they are recreated as needed anyway
