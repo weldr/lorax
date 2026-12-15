@@ -4,7 +4,7 @@
 %global forgeurl https://github.com/weldr/lorax
 
 Name:           lorax
-Version:        46.3
+Version:        46.4
 Release:        1%{?dist}
 Summary:        Tool for creating the anaconda install images
 License:        GPL-2.0-or-later
@@ -230,6 +230,11 @@ make DESTDIR=$RPM_BUILD_ROOT mandir=%{_mandir} install
 %{_datadir}/lorax/templates.d/*
 
 %changelog
+* Tue Dec 15 2026 Brian C. Lane <bcl@redhat.com> 46.4-1
+- docs: Update documentation for lorax 46.4 (bcl@redhat.com)
+- runtime-cleanup: Do not follow symlinks in symlink cleanup (bcl@redhat.com)
+- Stop adding the dracut pollcdrom module (dev@kontrol.dev)
+
 * Thu Nov 19 2026 Brian C. Lane <bcl@redhat.com> 46.3-1
 - mkksiso: Allow x86_64 microarchitectures when checking discinfo (bcl@redhat.com)
 - tests: pki/rpm-gpg has moved from /etc/ to /usr/share/ (bcl@redhat.com)
