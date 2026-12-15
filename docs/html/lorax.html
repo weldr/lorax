@@ -1,18 +1,19 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lorax &mdash; Lorax 41.3 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=330c1f8c" />
+  <title>Lorax &mdash; Lorax 46.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=03cfa1a5" />
 
   
-  
-        <script src="_static/documentation_options.js?v=99bd5866"></script>
-        <script src="_static/doctools.js?v=9a2dae69"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=dc6f3965"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -31,9 +32,6 @@
           <a href="index.html" class="icon icon-home">
             Lorax
           </a>
-              <div class="version">
-                41.3
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -47,11 +45,11 @@
 <li class="toctree-l1"><a class="reference internal" href="intro.html#before-lorax">Before Lorax</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Lorax</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#lorax-cmdline-arguments">lorax cmdline arguments</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#positional-arguments">Positional Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#named-arguments">Named Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#required-arguments">required arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#named-arguments_repeat1">Named Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dracut-arguments:-(default:-)">dracut arguments: (default: )</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lorax-positional-arguments">Positional Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lorax-named-arguments">Named Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lorax-required-arguments">required arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lorax-optional-arguments">optional arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lorax-dracut-arguments-default">dracut arguments: (default: )</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#quickstart">Quickstart</a></li>
@@ -123,7 +121,7 @@ repositories.</p>
 <h2>lorax cmdline arguments<a class="headerlink" href="#lorax-cmdline-arguments" title="Link to this heading">¶</a></h2>
 <p><p>Create the Anaconda boot.iso</p>
 </p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">lorax</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">p</span> <span class="n">PRODUCT</span> <span class="o">-</span><span class="n">v</span> <span class="n">VERSION</span> <span class="o">-</span><span class="n">r</span> <span class="n">RELEASE</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span> <span class="n">REPOSITORY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">repo</span> <span class="n">REPOSITORY</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span> <span class="n">REPOSITORY</span><span class="p">]</span>
+<div class="highlight-default notranslate" id="id0"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">lorax</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">-</span><span class="n">p</span> <span class="n">PRODUCT</span> <span class="o">-</span><span class="n">v</span> <span class="n">VERSION</span> <span class="o">-</span><span class="n">r</span> <span class="n">RELEASE</span> <span class="p">[</span><span class="o">-</span><span class="n">s</span> <span class="n">REPOSITORY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">repo</span> <span class="n">REPOSITORY</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">m</span> <span class="n">REPOSITORY</span><span class="p">]</span>
              <span class="p">[</span><span class="o">-</span><span class="n">t</span> <span class="n">VARIANT</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">b</span> <span class="n">URL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">isfinal</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">c</span> <span class="n">CONFIGFILE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">proxy</span> <span class="n">HOST</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">i</span> <span class="n">PACKAGE</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">e</span> <span class="n">PACKAGE</span><span class="p">]</span>
              <span class="p">[</span><span class="o">--</span><span class="n">buildarch</span> <span class="n">ARCH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">volid</span> <span class="n">VOLID</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">macboot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">nomacboot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">noupgrade</span><span class="p">]</span>
              <span class="p">[</span><span class="o">--</span><span class="n">logfile</span> <span class="n">LOGFILE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tmp</span> <span class="n">TMP</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">cachedir</span> <span class="n">CACHEDIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">workdir</span> <span class="n">WORKDIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">force</span><span class="p">]</span>
@@ -136,24 +134,24 @@ repositories.</p>
              <span class="n">OUTPUTDIR</span>
 </pre></div>
 </div>
-<section id="positional-arguments">
-<h3>Positional Arguments<a class="headerlink" href="#positional-arguments" title="Link to this heading">¶</a></h3>
+<section id="lorax-positional-arguments">
+<span id="pylorax.cmdline-lorax_parser-positional-arguments"></span><h3>Positional Arguments<a class="headerlink" href="#lorax-positional-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>OUTPUTDIR</kbd></dt>
 <dd><p>Output directory</p>
 </dd>
 </dl>
 </section>
-<section id="named-arguments">
-<h3>Named Arguments<a class="headerlink" href="#named-arguments" title="Link to this heading">¶</a></h3>
+<section id="lorax-named-arguments">
+<span id="pylorax.cmdline-lorax_parser-named-arguments"></span><h3>Named Arguments<a class="headerlink" href="#lorax-named-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>-V</kbd></dt>
 <dd><p>show program's version number and exit</p>
 </dd>
 </dl>
 </section>
-<section id="required-arguments">
-<h3>required arguments<a class="headerlink" href="#required-arguments" title="Link to this heading">¶</a></h3>
+<section id="lorax-required-arguments">
+<span id="pylorax.cmdline-lorax_parser-required-arguments"></span><h3>required arguments<a class="headerlink" href="#lorax-required-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>-p, --product</kbd></dt>
 <dd><p>product name</p>
@@ -166,46 +164,46 @@ repositories.</p>
 </dd>
 <dt><kbd>-s, --source</kbd></dt>
 <dd><p>source repository (may be listed multiple times)</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--repo</kbd></dt>
 <dd><p>source dnf repository file</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="named-arguments_repeat1">
-<h3>Named Arguments<a class="headerlink" href="#named-arguments_repeat1" title="Link to this heading">¶</a></h3>
+<section id="lorax-optional-arguments">
+<span id="pylorax.cmdline-lorax_parser-optional-arguments"></span><h3>optional arguments<a class="headerlink" href="#lorax-optional-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>-m, --mirrorlist</kbd></dt>
 <dd><p>mirrorlist repository (may be listed multiple times)</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>-t, --variant</kbd></dt>
 <dd><p>variant name</p>
-<p>Default: &quot;&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">''</span></code></p>
 </dd>
 <dt><kbd>-b, --bugurl</kbd></dt>
 <dd><p>bug reporting URL for the product</p>
-<p>Default: &quot;your distribution provided bug reporting tool&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'your</span> <span class="pre">distribution</span> <span class="pre">provided</span> <span class="pre">bug</span> <span class="pre">reporting</span> <span class="pre">tool'</span></code></p>
 </dd>
 <dt><kbd>--isfinal</kbd></dt>
-<dd><p>Default: False</p>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>-c, --config</kbd></dt>
 <dd><p>config file</p>
-<p>Default: &quot;/etc/lorax/lorax.conf&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'/etc/lorax/lorax.conf'</span></code></p>
 </dd>
 <dt><kbd>--proxy</kbd></dt>
 <dd><p>repo proxy url:port</p>
 </dd>
 <dt><kbd>-i, --installpkgs</kbd></dt>
 <dd><p>package glob to install before runtime-install.tmpl runs. (may be listed multiple times)</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>-e, --excludepkgs</kbd></dt>
 <dd><p>package glob to remove before runtime-install.tmpl runs. (may be listed multiple times)</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--buildarch</kbd></dt>
 <dd><p>build architecture</p>
@@ -222,15 +220,15 @@ repositories.</p>
 <p>Default: False</p>
 </dd>
 <dt><kbd>--noupgrade</kbd></dt>
-<dd><p>Default: True</p>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
 </dd>
 <dt><kbd>--logfile</kbd></dt>
 <dd><p>Path to logfile</p>
-<p>Default: ./lorax.log</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">./lorax.log</span></code></p>
 </dd>
 <dt><kbd>--tmp</kbd></dt>
 <dd><p>Top level temporary directory</p>
-<p>Default: &quot;/var/tmp/lorax&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'/var/tmp/lorax'</span></code></p>
 </dd>
 <dt><kbd>--cachedir</kbd></dt>
 <dd><p>DNF cache directory. Default is a temporary dir.</p>
@@ -240,67 +238,67 @@ repositories.</p>
 </dd>
 <dt><kbd>--force</kbd></dt>
 <dd><p>Run even when the destination directory exists</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--add-template</kbd></dt>
 <dd><p>Additional template for runtime image</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--add-template-var</kbd></dt>
 <dd><p>Set variable for runtime image template</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--add-arch-template</kbd></dt>
 <dd><p>Additional template for architecture-specific image</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--add-arch-template-var</kbd></dt>
 <dd><p>Set variable for architecture-specific image</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--noverify</kbd></dt>
 <dd><p>Do not verify the install root</p>
-<p>Default: True</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">True</span></code></p>
 </dd>
 <dt><kbd>--sharedir</kbd></dt>
 <dd><p>Directory containing all the templates. Overrides config file sharedir</p>
 </dd>
 <dt><kbd>--enablerepo</kbd></dt>
 <dd><p>Names of repos to enable</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--disablerepo</kbd></dt>
 <dd><p>Names of repos to disable</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--rootfs-size</kbd></dt>
 <dd><p>Size of root filesystem in GiB. Defaults to 2.</p>
-<p>Default: 2</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">2</span></code></p>
 </dd>
 <dt><kbd>--noverifyssl</kbd></dt>
 <dd><p>Do not verify SSL certificates</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--dnfplugin</kbd></dt>
 <dd><p>Enable a DNF plugin by name/glob, or * to enable all of them.</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--squashfs-only</kbd></dt>
 <dd><p>Ignored, provided for backward compatibility.</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--skip-branding</kbd></dt>
 <dd><p>Disable automatic branding package selection. Use --installpkgs to add custom branding.</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--rootfs-type</kbd></dt>
 <dd><p>Type of rootfs: squashfs,squashfs-ext4,erofs,erofs-ext4</p>
-<p>Default: &quot;squashfs&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'squashfs'</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="dracut-arguments:-(default:-)">
-<h3>dracut arguments: (default: )<a class="headerlink" href="#dracut-arguments:-(default:-)" title="Link to this heading">¶</a></h3>
+<section id="lorax-dracut-arguments-default">
+<span id="pylorax.cmdline-lorax_parser-dracut-arguments:-(default:-)"></span><h3>dracut arguments: (default: )<a class="headerlink" href="#lorax-dracut-arguments-default" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--dracut-conf</kbd></dt>
 <dd><p>Path to a dracut.conf file to use instead of the default arguments. See the dracut.conf(5) manpage.</p>
@@ -501,7 +499,7 @@ should) select the specific template directory by passing <code class="docutils 
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Red Hat, Inc..</p>
+    <p>&#169; Copyright 2026, Red Hat, Inc..</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

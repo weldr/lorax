@@ -1,18 +1,19 @@
+
+
 <!DOCTYPE html>
 <html class="writer-html5" lang="en" data-content_root="./">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>livemedia-creator &mdash; Lorax 41.3 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=330c1f8c" />
+  <title>livemedia-creator &mdash; Lorax 46.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=03cfa1a5" />
 
   
-  
-        <script src="_static/documentation_options.js?v=99bd5866"></script>
-        <script src="_static/doctools.js?v=9a2dae69"></script>
-        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/documentation_options.js?v=dc6f3965"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -31,9 +32,6 @@
           <a href="index.html" class="icon icon-home">
             Lorax
           </a>
-              <div class="version">
-                41.3
-              </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
@@ -48,14 +46,14 @@
 <li class="toctree-l1"><a class="reference internal" href="lorax.html">Lorax</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">livemedia-creator</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#livemedia-creator-cmdline-arguments">livemedia-creator cmdline arguments</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#named-arguments">Named Arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#disk/fs-image-arguments">disk/fs image arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#appliance-arguments">appliance arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#qemu-arguments">qemu arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#dracut-arguments:-(default:-)">dracut arguments: (default: )</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#pxe-to-live-arguments">pxe to live arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#oci-arguments">OCI arguments</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#vagrant-arguments">Vagrant arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-named-arguments">Named Arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-disk-fs-image-arguments">disk/fs image arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-appliance-arguments">appliance arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-qemu-arguments">qemu arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-dracut-arguments-default">dracut arguments: (default: )</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-pxe-to-live-arguments">pxe to live arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-oci-arguments">OCI arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#livemedia-creator-vagrant-arguments">Vagrant arguments</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#quickstart">Quickstart</a></li>
@@ -145,23 +143,24 @@ you have the anaconda-tui package installed.</p>
 <h2>livemedia-creator cmdline arguments<a class="headerlink" href="#livemedia-creator-cmdline-arguments" title="Link to this heading">¶</a></h2>
 <p><p>Create Live Install Media</p>
 </p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">livemedia</span><span class="o">-</span><span class="n">creator</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span>
-                         <span class="p">(</span><span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">iso</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">disk</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">fsimage</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">appliance</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">ami</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">tar</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">tar</span><span class="o">-</span><span class="n">disk</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">pxe</span><span class="o">-</span><span class="n">live</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">ostree</span><span class="o">-</span><span class="n">live</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">oci</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">vagrant</span><span class="p">)</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">iso</span> <span class="n">ISO</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">iso</span><span class="o">-</span><span class="n">only</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">iso</span><span class="o">-</span><span class="n">name</span> <span class="n">ISO_NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ks</span> <span class="n">KS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="n">only</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">virt</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">proxy</span> <span class="n">PROXY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">anaconda</span><span class="o">-</span><span class="n">arg</span> <span class="n">ANACONDA_ARGS</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">armplatform</span> <span class="n">ARMPLATFORM</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">location</span> <span class="n">LOCATION</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">logfile</span> <span class="n">LOGFILE</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">lorax</span><span class="o">-</span><span class="n">templates</span> <span class="n">LORAX_TEMPLATES</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tmp</span> <span class="n">TMP</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">resultdir</span> <span class="n">RESULT_DIR</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">macboot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">nomacboot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">extra</span><span class="o">-</span><span class="n">boot</span><span class="o">-</span><span class="n">args</span> <span class="n">EXTRA_BOOT_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">r</span> <span class="n">RELEASE</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">-</span><span class="n">t</span> <span class="n">VARIANT</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">b</span> <span class="n">URL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">isfinal</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">disk</span><span class="o">-</span><span class="n">image</span> <span class="n">DISK_IMAGE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">keep</span><span class="o">-</span><span class="n">image</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">fs</span><span class="o">-</span><span class="n">image</span> <span class="n">FS_IMAGE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="n">name</span> <span class="n">IMAGE_NAME</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">tar</span><span class="o">-</span><span class="n">disk</span><span class="o">-</span><span class="n">name</span> <span class="n">TAR_DISK_NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fs</span><span class="o">-</span><span class="n">label</span> <span class="n">FS_LABEL</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="n">size</span><span class="o">-</span><span class="n">align</span> <span class="n">IMAGE_SIZE_ALIGN</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="nb">type</span> <span class="n">IMAGE_TYPE</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">qemu</span><span class="o">-</span><span class="n">arg</span> <span class="n">QEMU_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">qcow2</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">qcow2</span><span class="o">-</span><span class="n">arg</span> <span class="n">QEMU_ARGS</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">compression</span> <span class="n">COMPRESSION</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">compress</span><span class="o">-</span><span class="n">arg</span> <span class="n">COMPRESS_ARGS</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">app</span><span class="o">-</span><span class="n">name</span> <span class="n">APP_NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">app</span><span class="o">-</span><span class="n">template</span> <span class="n">APP_TEMPLATE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">app</span><span class="o">-</span><span class="n">file</span> <span class="n">APP_FILE</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">ram</span> <span class="n">MEMORY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">cpu</span> <span class="n">CPU</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">vcpus</span> <span class="n">VCPUS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">vnc</span> <span class="n">VNC</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">arch</span> <span class="n">ARCH</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="n">kernel</span><span class="o">-</span><span class="n">args</span> <span class="n">KERNEL_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">firmware</span> <span class="n">FW_PATH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">virt</span><span class="o">-</span><span class="n">uefi</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">kvm</span><span class="p">]</span>
-                         <span class="p">[</span><span class="o">--</span><span class="k">with</span><span class="o">-</span><span class="n">rng</span> <span class="n">WITH_RNG</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">dracut</span><span class="o">-</span><span class="n">conf</span> <span class="n">DRACUT_CONF</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">dracut</span><span class="o">-</span><span class="n">arg</span> <span class="n">DRACUT_ARGS</span><span class="p">]</span>
+<div class="highlight-default notranslate" id="id0"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">livemedia</span><span class="o">-</span><span class="n">creator</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">(</span><span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">iso</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">disk</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">fsimage</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">appliance</span> <span class="o">|</span>
+                         <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">ami</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">tar</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">tar</span><span class="o">-</span><span class="n">disk</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">pxe</span><span class="o">-</span><span class="n">live</span> <span class="o">|</span>
+                         <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">ostree</span><span class="o">-</span><span class="n">live</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">oci</span> <span class="o">|</span> <span class="o">--</span><span class="n">make</span><span class="o">-</span><span class="n">vagrant</span><span class="p">)</span> <span class="p">[</span><span class="o">--</span><span class="n">iso</span> <span class="n">ISO</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">iso</span><span class="o">-</span><span class="n">only</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">iso</span><span class="o">-</span><span class="n">name</span> <span class="n">ISO_NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ks</span> <span class="n">KS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="n">only</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">virt</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">proxy</span> <span class="n">PROXY</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">anaconda</span><span class="o">-</span><span class="n">arg</span> <span class="n">ANACONDA_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">armplatform</span> <span class="n">ARMPLATFORM</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">location</span> <span class="n">LOCATION</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">logfile</span> <span class="n">LOGFILE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">lorax</span><span class="o">-</span><span class="n">templates</span> <span class="n">LORAX_TEMPLATES</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">tmp</span> <span class="n">TMP</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">resultdir</span> <span class="n">RESULT_DIR</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">macboot</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">nomacboot</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">extra</span><span class="o">-</span><span class="n">boot</span><span class="o">-</span><span class="n">args</span> <span class="n">EXTRA_BOOT_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">r</span> <span class="n">RELEASE</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">t</span> <span class="n">VARIANT</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">b</span> <span class="n">URL</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">isfinal</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">disk</span><span class="o">-</span><span class="n">image</span> <span class="n">DISK_IMAGE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">keep</span><span class="o">-</span><span class="n">image</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fs</span><span class="o">-</span><span class="n">image</span> <span class="n">FS_IMAGE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="n">name</span> <span class="n">IMAGE_NAME</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tar</span><span class="o">-</span><span class="n">disk</span><span class="o">-</span><span class="n">name</span> <span class="n">TAR_DISK_NAME</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">fs</span><span class="o">-</span><span class="n">label</span> <span class="n">FS_LABEL</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="n">size</span><span class="o">-</span><span class="n">align</span> <span class="n">IMAGE_SIZE_ALIGN</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">image</span><span class="o">-</span><span class="nb">type</span> <span class="n">IMAGE_TYPE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">qemu</span><span class="o">-</span><span class="n">arg</span> <span class="n">QEMU_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">qcow2</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">qcow2</span><span class="o">-</span><span class="n">arg</span> <span class="n">QEMU_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">compression</span> <span class="n">COMPRESSION</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">compress</span><span class="o">-</span><span class="n">arg</span> <span class="n">COMPRESS_ARGS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">app</span><span class="o">-</span><span class="n">name</span> <span class="n">APP_NAME</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">app</span><span class="o">-</span><span class="n">template</span> <span class="n">APP_TEMPLATE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">app</span><span class="o">-</span><span class="n">file</span> <span class="n">APP_FILE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ram</span> <span class="n">MEMORY</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">cpu</span> <span class="n">CPU</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">vcpus</span> <span class="n">VCPUS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">vnc</span> <span class="n">VNC</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">arch</span> <span class="n">ARCH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">kernel</span><span class="o">-</span><span class="n">args</span> <span class="n">KERNEL_ARGS</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">firmware</span> <span class="n">FW_PATH</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">virt</span><span class="o">-</span><span class="n">uefi</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">kvm</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="k">with</span><span class="o">-</span><span class="n">rng</span> <span class="n">WITH_RNG</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">dracut</span><span class="o">-</span><span class="n">conf</span> <span class="n">DRACUT_CONF</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">dracut</span><span class="o">-</span><span class="n">arg</span> <span class="n">DRACUT_ARGS</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">live</span><span class="o">-</span><span class="n">rootfs</span><span class="o">-</span><span class="n">size</span> <span class="n">LIVE_ROOTFS_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">live</span><span class="o">-</span><span class="n">rootfs</span><span class="o">-</span><span class="n">keep</span><span class="o">-</span><span class="n">size</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">oci</span><span class="o">-</span><span class="n">config</span> <span class="n">OCI_CONFIG</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">oci</span><span class="o">-</span><span class="n">runtime</span> <span class="n">OCI_RUNTIME</span><span class="p">]</span>
                          <span class="p">[</span><span class="o">--</span><span class="n">vagrant</span><span class="o">-</span><span class="n">metadata</span> <span class="n">VAGRANT_METADATA</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">vagrantfile</span> <span class="n">VAGRANTFILE</span><span class="p">]</span>
@@ -169,59 +168,59 @@ you have the anaconda-tui package installed.</p>
                          <span class="p">[</span><span class="o">--</span><span class="n">squashfs</span><span class="o">-</span><span class="n">only</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">rootfs</span><span class="o">-</span><span class="nb">type</span> <span class="n">ROOTFSTYPE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">timeout</span> <span class="n">TIMEOUT</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">V</span><span class="p">]</span>
 </pre></div>
 </div>
-<section id="named-arguments">
-<h3>Named Arguments<a class="headerlink" href="#named-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-named-arguments">
+<span id="pylorax.cmdline-lmc_parser-named-arguments"></span><h3>Named Arguments<a class="headerlink" href="#livemedia-creator-named-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--make-iso</kbd></dt>
 <dd><p>Build a live iso</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-disk</kbd></dt>
 <dd><p>Build a partitioned disk image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-fsimage</kbd></dt>
 <dd><p>Build a filesystem image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-appliance</kbd></dt>
 <dd><p>Build an appliance image and XML description</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-ami</kbd></dt>
 <dd><p>Build an ami image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-tar</kbd></dt>
 <dd><p>Build a tar of the root filesystem</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-tar-disk</kbd></dt>
 <dd><p>Build a tar of a partitioned disk image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-pxe-live</kbd></dt>
 <dd><p>Build a live pxe boot squashfs image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-ostree-live</kbd></dt>
 <dd><p>Build a live pxe boot squashfs image of Atomic Host</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-oci</kbd></dt>
 <dd><p>Build an Open Container Initiative image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--make-vagrant</kbd></dt>
 <dd><p>Build a Vagrant Box image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--iso</kbd></dt>
 <dd><p>Anaconda installation .iso path to use for qemu</p>
 </dd>
 <dt><kbd>--iso-only</kbd></dt>
 <dd><p>Remove all iso creation artifacts except the boot.iso, combine with --iso-name to rename the boot.iso</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--iso-name</kbd></dt>
 <dd><p>Name of output iso file for --iso-only. Default is boot.iso</p>
@@ -231,11 +230,11 @@ you have the anaconda-tui package installed.</p>
 </dd>
 <dt><kbd>--image-only</kbd></dt>
 <dd><p>Exit after creating fs/disk image.</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--no-virt</kbd></dt>
 <dd><p>Run anaconda directly on host instead of using qemu</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--proxy</kbd></dt>
 <dd><p>proxy URL to use for the install</p>
@@ -251,14 +250,14 @@ you have the anaconda-tui package installed.</p>
 </dd>
 <dt><kbd>--logfile</kbd></dt>
 <dd><p>Name and path for primary logfile, other logs will be created in the same directory.</p>
-<p>Default: ./livemedia.log</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">./livemedia.log</span></code></p>
 </dd>
 <dt><kbd>--lorax-templates</kbd></dt>
 <dd><p>Path to mako templates for lorax</p>
 </dd>
 <dt><kbd>--tmp</kbd></dt>
 <dd><p>Top level temporary directory</p>
-<p>Default: /var/tmp</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">/var/tmp</span></code></p>
 </dd>
 <dt><kbd>--resultdir</kbd></dt>
 <dd><p>Directory to copy the resulting images and iso into. Defaults to the temporary working directory</p>
@@ -273,45 +272,45 @@ you have the anaconda-tui package installed.</p>
 </dd>
 <dt><kbd>--extra-boot-args</kbd></dt>
 <dd><p>Extra arguments to add to the bootloader kernel cmdline in the templates</p>
-<p>Default: &quot;&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">''</span></code></p>
 </dd>
 <dt><kbd>-r, --release</kbd></dt>
 <dd><p>release information</p>
-<p>Default: &quot;&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">''</span></code></p>
 </dd>
 <dt><kbd>-t, --variant</kbd></dt>
 <dd><p>variant name</p>
-<p>Default: &quot;&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">''</span></code></p>
 </dd>
 <dt><kbd>-b, --bugurl</kbd></dt>
 <dd><p>bug reporting URL for the product</p>
-<p>Default: &quot;your distribution provided bug reporting tool&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'your</span> <span class="pre">distribution</span> <span class="pre">provided</span> <span class="pre">bug</span> <span class="pre">reporting</span> <span class="pre">tool'</span></code></p>
 </dd>
 <dt><kbd>--isfinal</kbd></dt>
-<dd><p>Default: False</p>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--project</kbd></dt>
 <dd><p>substituted for &#64;PRODUCT&#64; in bootloader config files</p>
-<p>Default: &quot;Linux&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'Linux'</span></code></p>
 </dd>
 <dt><kbd>-p, --product</kbd></dt>
 <dd><p>Alias for --project</p>
-<p>Default: &quot;&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">''</span></code></p>
 </dd>
 <dt><kbd>--releasever</kbd></dt>
 <dd><p>substituted for &#64;VERSION&#64; in bootloader config files</p>
-<p>Default: &quot;41&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'46'</span></code></p>
 </dd>
 <dt><kbd>--volid</kbd></dt>
 <dd><p>volume id</p>
 </dd>
 <dt><kbd>--squashfs-only</kbd></dt>
 <dd><p>Ignored, provided for backward compatibility.</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--rootfs-type</kbd></dt>
 <dd><p>Type of rootfs: squashfs,squashfs-ext4,erofs,erofs-ext4</p>
-<p>Default: &quot;squashfs&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'squashfs'</span></code></p>
 </dd>
 <dt><kbd>--timeout</kbd></dt>
 <dd><p>Cancel installer after X minutes</p>
@@ -321,15 +320,15 @@ you have the anaconda-tui package installed.</p>
 </dd>
 </dl>
 </section>
-<section id="disk/fs-image-arguments">
-<h3>disk/fs image arguments<a class="headerlink" href="#disk/fs-image-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-disk-fs-image-arguments">
+<span id="pylorax.cmdline-lmc_parser-disk/fs-image-arguments"></span><h3>disk/fs image arguments<a class="headerlink" href="#livemedia-creator-disk-fs-image-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--disk-image</kbd></dt>
 <dd><p>Path to existing disk image to use for creating final image.</p>
 </dd>
 <dt><kbd>--keep-image</kbd></dt>
 <dd><p>Keep raw disk image after .iso creation</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--fs-image</kbd></dt>
 <dd><p>Path to existing filesystem image to use for creating final image.</p>
@@ -342,39 +341,39 @@ you have the anaconda-tui package installed.</p>
 </dd>
 <dt><kbd>--fs-label</kbd></dt>
 <dd><p>Label to set on fsimage, default is 'Anaconda'</p>
-<p>Default: &quot;Anaconda&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'Anaconda'</span></code></p>
 </dd>
 <dt><kbd>--image-size-align</kbd></dt>
 <dd><p>Create a disk image with a size that is a multiple of this value in MiB.</p>
-<p>Default: 0</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
 </dd>
 <dt><kbd>--image-type</kbd></dt>
 <dd><p>Create an image with qemu-img. See qemu-img --help for supported formats.</p>
 </dd>
 <dt><kbd>--qemu-arg</kbd></dt>
 <dd><p>Arguments to pass to qemu-img. Pass once for each argument, they will be used for ALL calls to qemu-img.</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--qcow2</kbd></dt>
 <dd><p>Create qcow2 image instead of raw sparse image when making disk images.</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--qcow2-arg</kbd></dt>
 <dd><p>Arguments to pass to qemu-img. Pass once for each argument, they will be used for ALL calls to qemu-img.</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--compression</kbd></dt>
 <dd><p>Compression binary for make-tar. xz, lzma, gzip, and bzip2 are supported. xz is the default.</p>
-<p>Default: &quot;xz&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'xz'</span></code></p>
 </dd>
 <dt><kbd>--compress-arg</kbd></dt>
 <dd><p>Arguments to pass to compression. Pass once for each argument</p>
-<p>Default: []</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="appliance-arguments">
-<h3>appliance arguments<a class="headerlink" href="#appliance-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-appliance-arguments">
+<span id="pylorax.cmdline-lmc_parser-appliance-arguments"></span><h3>appliance arguments<a class="headerlink" href="#livemedia-creator-appliance-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--app-name</kbd></dt>
 <dd><p>Name of appliance to pass to template</p>
@@ -384,16 +383,16 @@ you have the anaconda-tui package installed.</p>
 </dd>
 <dt><kbd>--app-file</kbd></dt>
 <dd><p>Appliance template results file.</p>
-<p>Default: &quot;appliance.xml&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'appliance.xml'</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="qemu-arguments">
-<h3>qemu arguments<a class="headerlink" href="#qemu-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-qemu-arguments">
+<span id="pylorax.cmdline-lmc_parser-qemu-arguments"></span><h3>qemu arguments<a class="headerlink" href="#livemedia-creator-qemu-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--ram</kbd></dt>
 <dd><p>Memory to allocate for installer in megabytes.</p>
-<p>Default: 2048</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">2048</span></code></p>
 </dd>
 <dt><kbd>--cpu</kbd></dt>
 <dd><p>Passed to qemu -cpu command. Default is to use -cpu host.</p>
@@ -412,24 +411,24 @@ you have the anaconda-tui package installed.</p>
 </dd>
 <dt><kbd>--firmware, --ovmf-path</kbd></dt>
 <dd><p>Path to top of the EDK2 UEFI firmware directory tree</p>
-<p>Default: &quot;/usr/share/edk2/&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'/usr/share/edk2/'</span></code></p>
 </dd>
 <dt><kbd>--virt-uefi</kbd></dt>
 <dd><p>Use UEFI firmware to boot the VM in UEFI mode</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--no-kvm</kbd></dt>
 <dd><p>Skip using kvm with qemu even if it is available.</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--with-rng</kbd></dt>
 <dd><p>RNG device for QEMU (none for no RNG)</p>
-<p>Default: &quot;/dev/random&quot;</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'/dev/random'</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="dracut-arguments:-(default:-)">
-<h3>dracut arguments: (default: )<a class="headerlink" href="#dracut-arguments:-(default:-)" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-dracut-arguments-default">
+<span id="pylorax.cmdline-lmc_parser-dracut-arguments:-(default:-)"></span><h3>dracut arguments: (default: )<a class="headerlink" href="#livemedia-creator-dracut-arguments-default" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--dracut-conf</kbd></dt>
 <dd><p>Path to a dracut.conf file to use instead of the default arguments. See the dracut.conf(5) manpage.</p>
@@ -439,21 +438,21 @@ you have the anaconda-tui package installed.</p>
 </dd>
 </dl>
 </section>
-<section id="pxe-to-live-arguments">
-<h3>pxe to live arguments<a class="headerlink" href="#pxe-to-live-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-pxe-to-live-arguments">
+<span id="pylorax.cmdline-lmc_parser-pxe-to-live-arguments"></span><h3>pxe to live arguments<a class="headerlink" href="#livemedia-creator-pxe-to-live-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--live-rootfs-size</kbd></dt>
 <dd><p>Size of root filesystem of live image in GiB</p>
-<p>Default: 0</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
 </dd>
 <dt><kbd>--live-rootfs-keep-size</kbd></dt>
 <dd><p>Keep the original size of root filesystem in live image</p>
-<p>Default: False</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="oci-arguments">
-<h3>OCI arguments<a class="headerlink" href="#oci-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-oci-arguments">
+<span id="pylorax.cmdline-lmc_parser-oci-arguments"></span><h3>OCI arguments<a class="headerlink" href="#livemedia-creator-oci-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--oci-config</kbd></dt>
 <dd><p>config.json OCI configuration file</p>
@@ -463,8 +462,8 @@ you have the anaconda-tui package installed.</p>
 </dd>
 </dl>
 </section>
-<section id="vagrant-arguments">
-<h3>Vagrant arguments<a class="headerlink" href="#vagrant-arguments" title="Link to this heading">¶</a></h3>
+<section id="livemedia-creator-vagrant-arguments">
+<span id="pylorax.cmdline-lmc_parser-vagrant-arguments"></span><h3>Vagrant arguments<a class="headerlink" href="#livemedia-creator-vagrant-arguments" title="Link to this heading">¶</a></h3>
 <dl class="option-list">
 <dt><kbd>--vagrant-metadata</kbd></dt>
 <dd><p>optional metadata.json file</p>
@@ -483,7 +482,7 @@ you have the anaconda-tui package installed.</p>
 </pre></div>
 </div>
 <p>You can run it directly from the lorax git repo like this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sudo PATH=./src/sbin/:$PATH PYTHONPATH=./src/ ./src/sbin/livemedia-creator \
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sudo PATH=./src/bin/:$PATH PYTHONPATH=./src/ ./src/bin/livemedia-creator \
 --make-iso --iso=/extra/iso/boot.iso \
 --ks=./docs/fedora-livemedia.ks --lorax-templates=./share/
 </pre></div>
@@ -1020,7 +1019,7 @@ report bugs against the lorax component.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2024, Red Hat, Inc..</p>
+    <p>&#169; Copyright 2026, Red Hat, Inc..</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

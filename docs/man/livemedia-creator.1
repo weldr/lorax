@@ -1,4 +1,5 @@
-.\" Man page generated from reStructuredText.
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.23 manpage writer.
 .
 .
 .nr rst2man-indent-level 0
@@ -27,17 +28,17 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "LIVEMEDIA-CREATOR" "1" "Aug 12, 2024" "41.3" "Lorax"
+.TH "LIVEMEDIA-CREATOR" "1" "Dec 15, 2026" "46.4" "Lorax"
 .SH NAME
 livemedia-creator \- Live Media Creator Documentation
 .INDENT 0.0
 .TP
 .B Authors
-Brian C. Lane <\X'tty: link mailto:bcl@redhat.com'\fI\%bcl@redhat.com\fP\X'tty: link'>
+Brian C. Lane <\%<bcl@\:redhat\:.com>>
 .UNINDENT
 .sp
-livemedia\-creator uses \X'tty: link https://github.com/rhinstaller/anaconda'\fI\%Anaconda\fP\X'tty: link',
-\X'tty: link https://github.com/rhinstaller/pykickstart'\fI\%kickstart\fP\X'tty: link' and \X'tty: link https://github.com/rhinstaller/lorax'\fI\%Lorax\fP\X'tty: link' to create bootable media that use the
+livemedia\-creator uses Anaconda \%<https://\:github\:.com/\:rhinstaller/\:anaconda>,
+kickstart \%<https://\:github\:.com/\:rhinstaller/\:pykickstart> and Lorax \%<https://\:github\:.com/\:rhinstaller/\:lorax> to create bootable media that use the
 same install path as a normal system installation. It can be used to make live
 isos, bootable (partitioned) disk images, tarfiles, and filesystem images for
 use with virtualization and container solutions like libvirt, docker, and
@@ -75,32 +76,31 @@ Create Live Install Media
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
-usage: livemedia\-creator [\-h]
-                         (\-\-make\-iso | \-\-make\-disk | \-\-make\-fsimage | \-\-make\-appliance | \-\-make\-ami | \-\-make\-tar | \-\-make\-tar\-disk | \-\-make\-pxe\-live | \-\-make\-ostree\-live | \-\-make\-oci | \-\-make\-vagrant)
-                         [\-\-iso ISO] [\-\-iso\-only] [\-\-iso\-name ISO_NAME] [\-\-ks KS] [\-\-image\-only]
-                         [\-\-no\-virt] [\-\-proxy PROXY] [\-\-anaconda\-arg ANACONDA_ARGS]
-                         [\-\-armplatform ARMPLATFORM] [\-\-location LOCATION] [\-\-logfile LOGFILE]
-                         [\-\-lorax\-templates LORAX_TEMPLATES] [\-\-tmp TMP] [\-\-resultdir RESULT_DIR]
-                         [\-\-macboot] [\-\-nomacboot] [\-\-extra\-boot\-args EXTRA_BOOT_ARGS] [\-r RELEASE]
-                         [\-t VARIANT] [\-b URL] [\-\-isfinal] [\-\-disk\-image DISK_IMAGE] [\-\-keep\-image]
-                         [\-\-fs\-image FS_IMAGE] [\-\-image\-name IMAGE_NAME]
-                         [\-\-tar\-disk\-name TAR_DISK_NAME] [\-\-fs\-label FS_LABEL]
-                         [\-\-image\-size\-align IMAGE_SIZE_ALIGN] [\-\-image\-type IMAGE_TYPE]
-                         [\-\-qemu\-arg QEMU_ARGS] [\-\-qcow2] [\-\-qcow2\-arg QEMU_ARGS]
-                         [\-\-compression COMPRESSION] [\-\-compress\-arg COMPRESS_ARGS]
-                         [\-\-app\-name APP_NAME] [\-\-app\-template APP_TEMPLATE] [\-\-app\-file APP_FILE]
-                         [\-\-ram MEMORY] [\-\-cpu CPU] [\-\-vcpus VCPUS] [\-\-vnc VNC] [\-\-arch ARCH]
-                         [\-\-kernel\-args KERNEL_ARGS] [\-\-firmware FW_PATH] [\-\-virt\-uefi] [\-\-no\-kvm]
-                         [\-\-with\-rng WITH_RNG] [\-\-dracut\-conf DRACUT_CONF] [\-\-dracut\-arg DRACUT_ARGS]
+.EX
+usage: livemedia\-creator [\-h] (\-\-make\-iso | \-\-make\-disk | \-\-make\-fsimage | \-\-make\-appliance |
+                         \-\-make\-ami | \-\-make\-tar | \-\-make\-tar\-disk | \-\-make\-pxe\-live |
+                         \-\-make\-ostree\-live | \-\-make\-oci | \-\-make\-vagrant) [\-\-iso ISO] [\-\-iso\-only]
+                         [\-\-iso\-name ISO_NAME] [\-\-ks KS] [\-\-image\-only] [\-\-no\-virt] [\-\-proxy PROXY]
+                         [\-\-anaconda\-arg ANACONDA_ARGS] [\-\-armplatform ARMPLATFORM]
+                         [\-\-location LOCATION] [\-\-logfile LOGFILE] [\-\-lorax\-templates LORAX_TEMPLATES]
+                         [\-\-tmp TMP] [\-\-resultdir RESULT_DIR] [\-\-macboot] [\-\-nomacboot]
+                         [\-\-extra\-boot\-args EXTRA_BOOT_ARGS] [\-r RELEASE] [\-t VARIANT] [\-b URL]
+                         [\-\-isfinal] [\-\-disk\-image DISK_IMAGE] [\-\-keep\-image] [\-\-fs\-image FS_IMAGE]
+                         [\-\-image\-name IMAGE_NAME] [\-\-tar\-disk\-name TAR_DISK_NAME]
+                         [\-\-fs\-label FS_LABEL] [\-\-image\-size\-align IMAGE_SIZE_ALIGN]
+                         [\-\-image\-type IMAGE_TYPE] [\-\-qemu\-arg QEMU_ARGS] [\-\-qcow2]
+                         [\-\-qcow2\-arg QEMU_ARGS] [\-\-compression COMPRESSION]
+                         [\-\-compress\-arg COMPRESS_ARGS] [\-\-app\-name APP_NAME]
+                         [\-\-app\-template APP_TEMPLATE] [\-\-app\-file APP_FILE] [\-\-ram MEMORY] [\-\-cpu CPU]
+                         [\-\-vcpus VCPUS] [\-\-vnc VNC] [\-\-arch ARCH] [\-\-kernel\-args KERNEL_ARGS]
+                         [\-\-firmware FW_PATH] [\-\-virt\-uefi] [\-\-no\-kvm] [\-\-with\-rng WITH_RNG]
+                         [\-\-dracut\-conf DRACUT_CONF] [\-\-dracut\-arg DRACUT_ARGS]
                          [\-\-live\-rootfs\-size LIVE_ROOTFS_SIZE] [\-\-live\-rootfs\-keep\-size]
                          [\-\-oci\-config OCI_CONFIG] [\-\-oci\-runtime OCI_RUNTIME]
                          [\-\-vagrant\-metadata VAGRANT_METADATA] [\-\-vagrantfile VAGRANTFILE]
                          [\-\-project PRODUCT] [\-p PRODUCT] [\-\-releasever RELEASEVER] [\-\-volid VOLID]
                          [\-\-squashfs\-only] [\-\-rootfs\-type ROOTFSTYPE] [\-\-timeout TIMEOUT] [\-V]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Named Arguments
@@ -109,57 +109,57 @@ usage: livemedia\-creator [\-h]
 .B \-\-make\-iso
 Build a live iso
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-disk
 Build a partitioned disk image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-fsimage
 Build a filesystem image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-appliance
 Build an appliance image and XML description
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-ami
 Build an ami image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-tar
 Build a tar of the root filesystem
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-tar\-disk
 Build a tar of a partitioned disk image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-pxe\-live
 Build a live pxe boot squashfs image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-ostree\-live
 Build a live pxe boot squashfs image of Atomic Host
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-oci
 Build an Open Container Initiative image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-make\-vagrant
 Build a Vagrant Box image
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-iso
 Anaconda installation .iso path to use for qemu
@@ -167,7 +167,7 @@ Anaconda installation .iso path to use for qemu
 .B \-\-iso\-only
 Remove all iso creation artifacts except the boot.iso, combine with \-\-iso\-name to rename the boot.iso
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-iso\-name
 Name of output iso file for \-\-iso\-only. Default is boot.iso
@@ -178,12 +178,12 @@ Kickstart file defining the install.
 .B \-\-image\-only
 Exit after creating fs/disk image.
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-no\-virt
 Run anaconda directly on host instead of using qemu
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-proxy
 proxy URL to use for the install
@@ -200,7 +200,7 @@ location of iso directory tree with initrd.img and vmlinuz. Used to run qemu wit
 .B \-\-logfile
 Name and path for primary logfile, other logs will be created in the same directory.
 .sp
-Default: ./livemedia.log
+Default: \fB\&./livemedia.log\fP
 .TP
 .B \-\-lorax\-templates
 Path to mako templates for lorax
@@ -208,7 +208,7 @@ Path to mako templates for lorax
 .B \-\-tmp
 Top level temporary directory
 .sp
-Default: /var/tmp
+Default: \fB/var/tmp\fP
 .TP
 .B \-\-resultdir
 Directory to copy the resulting images and iso into. Defaults to the temporary working directory
@@ -226,40 +226,40 @@ Default: False
 .B \-\-extra\-boot\-args
 Extra arguments to add to the bootloader kernel cmdline in the templates
 .sp
-Default: \(dq\(dq
+Default: \fB\(aq\(aq\fP
 .TP
 .B \-r, \-\-release
 release information
 .sp
-Default: \(dq\(dq
+Default: \fB\(aq\(aq\fP
 .TP
 .B \-t, \-\-variant
 variant name
 .sp
-Default: \(dq\(dq
+Default: \fB\(aq\(aq\fP
 .TP
 .B \-b, \-\-bugurl
 bug reporting URL for the product
 .sp
-Default: \(dqyour distribution provided bug reporting tool\(dq
+Default: \fB\(aqyour distribution provided bug reporting tool\(aq\fP
 .TP
 .B \-\-isfinal
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-project
 substituted for @PRODUCT@ in bootloader config files
 .sp
-Default: \(dqLinux\(dq
+Default: \fB\(aqLinux\(aq\fP
 .TP
 .B \-p, \-\-product
 Alias for \-\-project
 .sp
-Default: \(dq\(dq
+Default: \fB\(aq\(aq\fP
 .TP
 .B \-\-releasever
 substituted for @VERSION@ in bootloader config files
 .sp
-Default: \(dq41\(dq
+Default: \fB\(aq46\(aq\fP
 .TP
 .B \-\-volid
 volume id
@@ -267,12 +267,12 @@ volume id
 .B \-\-squashfs\-only
 Ignored, provided for backward compatibility.
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-rootfs\-type
 Type of rootfs: squashfs,squashfs\-ext4,erofs,erofs\-ext4
 .sp
-Default: \(dqsquashfs\(dq
+Default: \fB\(aqsquashfs\(aq\fP
 .TP
 .B \-\-timeout
 Cancel installer after X minutes
@@ -289,7 +289,7 @@ Path to existing disk image to use for creating final image.
 .B \-\-keep\-image
 Keep raw disk image after .iso creation
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-fs\-image
 Path to existing filesystem image to use for creating final image.
@@ -303,12 +303,12 @@ Name of the archive member for make\-tar\-disk.
 .B \-\-fs\-label
 Label to set on fsimage, default is \(aqAnaconda\(aq
 .sp
-Default: \(dqAnaconda\(dq
+Default: \fB\(aqAnaconda\(aq\fP
 .TP
 .B \-\-image\-size\-align
 Create a disk image with a size that is a multiple of this value in MiB.
 .sp
-Default: 0
+Default: \fB0\fP
 .TP
 .B \-\-image\-type
 Create an image with qemu\-img. See qemu\-img \-\-help for supported formats.
@@ -316,27 +316,27 @@ Create an image with qemu\-img. See qemu\-img \-\-help for supported formats.
 .B \-\-qemu\-arg
 Arguments to pass to qemu\-img. Pass once for each argument, they will be used for ALL calls to qemu\-img.
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-qcow2
 Create qcow2 image instead of raw sparse image when making disk images.
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-qcow2\-arg
 Arguments to pass to qemu\-img. Pass once for each argument, they will be used for ALL calls to qemu\-img.
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-compression
 Compression binary for make\-tar. xz, lzma, gzip, and bzip2 are supported. xz is the default.
 .sp
-Default: \(dqxz\(dq
+Default: \fB\(aqxz\(aq\fP
 .TP
 .B \-\-compress\-arg
 Arguments to pass to compression. Pass once for each argument
 .sp
-Default: []
+Default: \fB[]\fP
 .UNINDENT
 .SS appliance arguments
 .INDENT 0.0
@@ -350,7 +350,7 @@ Path to template to use for appliance data.
 .B \-\-app\-file
 Appliance template results file.
 .sp
-Default: \(dqappliance.xml\(dq
+Default: \fB\(aqappliance.xml\(aq\fP
 .UNINDENT
 .SS qemu arguments
 .INDENT 0.0
@@ -358,7 +358,7 @@ Default: \(dqappliance.xml\(dq
 .B \-\-ram
 Memory to allocate for installer in megabytes.
 .sp
-Default: 2048
+Default: \fB2048\fP
 .TP
 .B \-\-cpu
 Passed to qemu \-cpu command. Default is to use \-cpu host.
@@ -378,22 +378,22 @@ Additional argument to pass to the installation kernel
 .B \-\-firmware, \-\-ovmf\-path
 Path to top of the EDK2 UEFI firmware directory tree
 .sp
-Default: \(dq/usr/share/edk2/\(dq
+Default: \fB\(aq/usr/share/edk2/\(aq\fP
 .TP
 .B \-\-virt\-uefi
 Use UEFI firmware to boot the VM in UEFI mode
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-no\-kvm
 Skip using kvm with qemu even if it is available.
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-with\-rng
 RNG device for QEMU (none for no RNG)
 .sp
-Default: \(dq/dev/random\(dq
+Default: \fB\(aq/dev/random\(aq\fP
 .UNINDENT
 .SS dracut arguments: (default: )
 .INDENT 0.0
@@ -410,12 +410,12 @@ Argument to pass to dracut when rebuilding the initramfs. Pass this once for eac
 .B \-\-live\-rootfs\-size
 Size of root filesystem of live image in GiB
 .sp
-Default: 0
+Default: \fB0\fP
 .TP
 .B \-\-live\-rootfs\-keep\-size
 Keep the original size of root filesystem in live image
 .sp
-Default: False
+Default: \fBFalse\fP
 .UNINDENT
 .SS OCI arguments
 .INDENT 0.0
@@ -441,12 +441,10 @@ Run this to create a bootable live iso:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 sudo livemedia\-creator \-\-make\-iso \e
 \-\-iso=/extra/iso/boot.iso \-\-ks=./docs/fedora\-livemedia.ks
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -454,13 +452,11 @@ You can run it directly from the lorax git repo like this:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
-sudo PATH=./src/sbin/:$PATH PYTHONPATH=./src/ ./src/sbin/livemedia\-creator \e
+.EX
+sudo PATH=./src/bin/:$PATH PYTHONPATH=./src/ ./src/bin/livemedia\-creator \e
 \-\-make\-iso \-\-iso=/extra/iso/boot.iso \e
 \-\-ks=./docs/fedora\-livemedia.ks \-\-lorax\-templates=./share/
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -502,7 +498,7 @@ or the live directory below the directory specified by \fB\-\-lorax\-templates\f
 templates are written using the Mako template system with some extra commands
 added by lorax.
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 The output from \-\-make\-iso includes the artifacts used to create the boot.iso;
@@ -547,8 +543,7 @@ Add a root password:
 .INDENT 4.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rootpw rootme
 network \-\-bootproto=dhcp \-\-activate
 zerombr
@@ -556,8 +551,7 @@ clearpart \-\-all
 bootloader \-\-location=mbr
 part swap \-\-size=512
 shutdown
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 9. 4
@@ -587,7 +581,7 @@ grub2\-efi
 syslinux
 .UNINDENT
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 The kickstart must contain \fIpart / \-\-size=1024\fP in order to set the size of the
@@ -622,19 +616,17 @@ packages will get cached, so your kickstart url would look like:
 .UNINDENT
 .sp
 You can also add an update repo, but don\(aqt name it updates. Add \-\-proxy to it
-as well. You can use all of the \X'tty: link https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html#chapter-2-kickstart-commands-in-fedora'\fI\%kickstart commands\fP\X'tty: link' in your kickstart. Make sure there
+as well. You can use all of the kickstart commands \%<https://\:pykickstart\:.readthedocs\:.io/\:en/\:latest/\:kickstart-docs\:.html#\:chapter-2-kickstart-commands-in-fedora> in your kickstart. Make sure there
 is only one \fBurl\fP command, other repos have to use the \fBrepo\fP command and cannot be
 named \fBupdates\fP which is reserved for Anaconda\(aqs use. eg.:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 url \-\-url=PRIMARY\-REPO\-URL \-\-proxy=PROXY\-URL
 repo \-\-name=\(dqrepo1\(dq \-\-baseurl=FIRST\-REPO\-URL \-\-proxy=PROXY\-URL
 repo \-\-name=\(dqrepo2\(dq \-\-baseurl=SECOND\-REPO_URL \-\-proxy=PROXY\-URL
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SH ANACONDA IMAGE INSTALL (NO-VIRT)
@@ -662,7 +654,7 @@ Example cmdline:
 .sp
 \fBsudo livemedia\-creator \-\-make\-iso \-\-no\-virt \-\-ks=./fedora\-livemedia.ks\fP
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 Using no\-virt to create a partitioned disk image (eg. \-\-make\-disk or
@@ -672,7 +664,7 @@ virt.
 .UNINDENT
 .UNINDENT
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 As of version 30.7 SELinux can be set to Enforcing. The current state is
@@ -704,7 +696,7 @@ The XML is generated using the Mako template from
 /usr/share/lorax/appliance/libvirt.xml You can use a different template by
 passing \fB\-\-app\-template <template path>\fP
 .sp
-Documentation on the Mako template system can be found at the \X'tty: link http://docs.makotemplates.org/en/latest/index.html'\fI\%Mako site\fP\X'tty: link'
+Documentation on the Mako template system can be found at the Mako site \%<http://\:docs\:.makotemplates\:.org/\:en/\:latest/\:index\:.html>
 .sp
 The name of the final output XML is appliance.xml, this can be changed with
 \fB\-\-app\-file <file path>\fP
@@ -768,12 +760,10 @@ You can also create qcow2 appliance images using \fB\-\-image\-type=qcow2\fP, fo
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 sudo livemedia\-creator \-\-make\-appliance \-\-iso=/path/to/boot.iso \-\-ks=./docs/fedora\-minimal.ks \e
 \-\-image\-type=qcow2 \-\-app\-file=minimal\-test.xml \-\-image\-name=minimal\-test.img
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SH FILESYSTEM IMAGE CREATION
@@ -803,12 +793,10 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 livemedia\-creator \-\-make\-tar \-\-iso=/path/to/boot.iso \-\-ks=./docs/fedora\-minimal.ks \e
 \-\-image\-name=fedora\-root.tar.xz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SH LIVE IMAGE FOR PXE BOOT
@@ -832,7 +820,7 @@ mock environment.
 As of lorax version 22.2 you can use livemedia\-creator and anaconda version
 22.15 inside of a mock chroot with \-\-make\-iso and \-\-make\-fsimage.
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 As of mock version 2.0 you no longer need to pass \fB\-\-old\-chroot\fP\&. You will,
@@ -863,14 +851,12 @@ existing one so that the following options are setup:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 config_opts[\(aqchroot_setup_cmd\(aq] = \(aqinstall @buildsys\-build anaconda\-tui lorax\(aq
 
 # build results go into /home/builder/results/
 config_opts[\(aqplugin_conf\(aq][\(aqbind_mount_opts\(aq][\(aqdirs\(aq].append((\(aq/home/builder/results\(aq,\(aq/results/\(aq))
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -901,13 +887,11 @@ Make a minimal iso:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 mock \-r fedora\-rawhide\-x86_64 \-\-enable\-network \-\-chroot \-\- livemedia\-creator \-\-no\-virt \e
 \-\-resultdir=/results/try\-1 \-\-logfile=/results/logs/try\-1/try\-1.log \e
 \-\-make\-iso \-\-ks /root/fedora\-minimal.ks
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -934,14 +918,12 @@ existing one so that the following options are setup:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 config_opts[\(aqchroot_setup_cmd\(aq] = \(aqinstall @buildsys\-build lorax qemu\(aq
 
 # build results go into /home/builder/results/
 config_opts[\(aqplugin_conf\(aq][\(aqbind_mount_opts\(aq][\(aqdirs\(aq].append((\(aq/home/builder/results\(aq,\(aq/results/\(aq))
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -975,13 +957,11 @@ Make a minimal iso:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 mock \-r fedora\-rawhide\-x86_64 \-\-enable\-network \-\-chroot \-\- livemedia\-creator \e
 \-\-resultdir=/results/try\-1 \-\-logfile=/results/logs/try\-1/try\-1.log \e
 \-\-make\-iso \-\-ks /root/fedora\-minimal.ks \-\-iso /root/boot.iso
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -998,7 +978,7 @@ add \fBmknod /dev/kvm c 10 232;\fP to create the device node before running lmc.
 OpenStack supports partitioned disk images so \fB\-\-make\-disk\fP can be used to
 create images for importing into glance, OpenStack\(aqs image storage component.
 You need to have access to an OpenStack provider that allows image uploads, or
-setup your own using the instructions from the \X'tty: link https://www.rdoproject.org/Quickstart'\fI\%RDO Project\fP\X'tty: link'\&.
+setup your own using the instructions from the RDO Project \%<https://\:www\:.rdoproject\:.org/\:Quickstart>\&.
 .sp
 The example kickstart, fedora\-openstack.ks, is only slightly different than the
 fedora\-minimal.ks one.  It adds the cloud\-init and cloud\-utils\-growpart
@@ -1012,7 +992,7 @@ Create a qcow2 image using the kickstart like this:
 .UNINDENT
 .UNINDENT
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 On the RHEL7 version of lmc \fB\-\-image\-type\fP isn\(aqt supported. You can only create a bare partitioned disk image.
@@ -1023,19 +1003,17 @@ Import the resulting disk image into the OpenStack system, either via the web UI
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 glance image\-create \-\-name \(dqfedora\-openstack\(dq \-\-is\-public true \-\-disk\-format qcow2 \e
 \-\-container\-format bare \-\-file ./fedora\-openstack.qcow2
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
 If qcow2 wasn\(aqt used then \fB\-\-disk\-format\fP should be set to raw.
 .SH DOCKER IMAGE CREATION
 .sp
-Use lmc to create a tarfile as described in the \fI\%TAR File Creation\fP section, but substitute the
+Use lmc to create a tarfile as described in the TAR File Creation section, but substitute the
 fedora\-docker.ks example kickstart which removes the requirement for core files and the kernel.
 .sp
 You can then import the tarfile into docker like this (as root):
@@ -1054,42 +1032,38 @@ And then run bash inside of it:
 .SH OPEN CONTAINER INITIATIVE IMAGE CREATION
 .sp
 The OCI is a new specification that is still being worked on. You can read more about it at
-\X'tty: link https://www.opencontainers.org/'\fI\%the Open Container Initiative website\fP\X'tty: link'\&. You can create
+the Open Container Initiative website \%<https://\:www\:.opencontainers\:.org/>\&. You can create
 OCI images using the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 sudo livemedia\-creator \-\-make\-oci \-\-oci\-config /path/to/config.json \-\-oci\-runtime /path/to/runtime.json \e
 \-\-iso=/path/to/boot.iso \-\-ks=/path/to/fedora\-minimal.ks
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
 You must provide the config.json and runtime.json files to be included in the bundle,
-their specifications can be found \X'tty: link https://github.com/opencontainers/specs'\fI\%on the OCI github project\fP\X'tty: link'
+their specifications can be found on the OCI github project \%<https://\:github\:.com/\:opencontainers/\:specs>
 output will be in the results directory with a default name of bundle.tar.xz
 .sp
 This will work with \fB\-\-no\-virt\fP and inside a mock since it doesn\(aqt use any
 partitioned disk images.
 .SH VAGRANT IMAGE CREATION
 .sp
-\X'tty: link https://www.vagrantup.com/'\fI\%Vagrant\fP\X'tty: link' images can be created using the following command:
+Vagrant \%<https://\:www\:.vagrantup\:.com/> images can be created using the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 sudo livemedia\-creator \-\-make\-vagrant \-\-vagrant\-metadata /path/to/metadata.json \e
 \-\-iso=/path/to/boot.iso \-\-ks=/path/to/fedora\-vagrant.ks
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
-The image created is a \X'tty: link https://github.com/pradels/vagrant-libvirt'\fI\%vagrant\-libvirt\fP\X'tty: link' provider image and needs to have
+The image created is a vagrant\-libvirt \%<https://\:github\:.com/\:pradels/\:vagrant-libvirt> provider image and needs to have
 vagrant setup with libvirt before you can use it.
 .sp
 The \fB\-\-vagrant\-metadata\fP file is optional, it will create a minimal one by
@@ -1116,12 +1090,10 @@ Now you can run livemedia\-creator with \fB\-\-virt\-uefi\fP to boot and install
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 sudo livemedia\-creator \-\-make\-disk \-\-virt\-uefi \-\-iso=/path/to/boot.iso \e
 \-\-ks=/path/to/fedora\-minimal.ks
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1129,17 +1101,15 @@ Make sure that the kickstart you are using creates a /boot/efi partition by incl
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 part /boot/efi \-\-fstype=\(dqefi\(dq \-\-size=500
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
 Or use \fBreqpart\fP in the kickstart and Anaconda will create the required partitions.
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 The \-\-virt\-uefi method is currently only supported on the x86_64 architecture.
@@ -1160,16 +1130,14 @@ to the terminal and examine it by logging into the VM. eg.:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 %pre
 chvt
 exec < /dev/tty3 > /dev/tty3 2>/dev/tty3
 #do stuff
 echo hello world
 %end
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1199,13 +1167,12 @@ running \fBanaconda\-cleanup\fP\&.
 .SH HACKING
 .sp
 Development on this will take place as part of the lorax project, and on the
-anaconda\-devel\-list mailing list, and \X'tty: link https://github.com/rhinstaller/lorax'\fI\%on github\fP\X'tty: link'
+anaconda\-devel\-list mailing list, and on github \%<https://\:github\:.com/\:rhinstaller/\:lorax>
 .sp
-Feedback, enhancements and bugs are welcome.  You can use \X'tty: link https://bugzilla.redhat.com/enter_bug.cgi?product=Fedora&component=lorax'\fI\%bugzilla\fP\X'tty: link' to
+Feedback, enhancements and bugs are welcome.  You can use bugzilla \%<https://\:bugzilla\:.redhat\:.com/\:enter_bug\:.cgi?\:product=Fedora&\:component=lorax> to
 report bugs against the lorax component.
-.SH AUTHOR
+.SH Author
 Weldr Team
-.SH COPYRIGHT
-2024, Red Hat, Inc.
-.\" Generated by docutils manpage writer.
-.
+.SH Copyright
+2026, Red Hat, Inc.
+.\" End of generated man page.

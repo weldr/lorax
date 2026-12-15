@@ -1,0 +1,333 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pylorax.cmdline.lorax &mdash; Lorax 46.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=03cfa1a5" />
+
+  
+      <script src="../../../_static/documentation_options.js?v=dc6f3965"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Lorax
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html">Introduction to Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html#before-lorax">Before Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../lorax.html">Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../livemedia-creator.html">livemedia-creator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../mkksiso.html">mkksiso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../product-images.html">Product and Updates Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../image-minimizer.html">image-minimizer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">src</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Lorax</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../pylorax.html">pylorax</a></li>
+          <li class="breadcrumb-item"><a href="../cmdline.html">pylorax.cmdline</a></li>
+      <li class="breadcrumb-item active">pylorax.cmdline.lorax</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pylorax.cmdline.lorax</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/python3</span>
+<span class="c1">#</span>
+<span class="c1"># lorax</span>
+<span class="c1">#</span>
+<span class="c1"># Copyright (C) 2009-2015 Red Hat, Inc.</span>
+<span class="c1">#</span>
+<span class="c1"># This program is free software; you can redistribute it and/or modify</span>
+<span class="c1"># it under the terms of the GNU General Public License as published by</span>
+<span class="c1"># the Free Software Foundation; either version 2 of the License, or</span>
+<span class="c1"># (at your option) any later version.</span>
+<span class="c1">#</span>
+<span class="c1"># This program is distributed in the hope that it will be useful,</span>
+<span class="c1"># but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="c1"># MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="c1"># GNU General Public License for more details.</span>
+<span class="c1">#</span>
+<span class="c1"># You should have received a copy of the GNU General Public License</span>
+<span class="c1"># along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="c1">#</span>
+<span class="c1"># Red Hat Author(s):  Martin Gracik &lt;mgracik@redhat.com&gt;</span>
+<span class="c1">#</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;lorax&quot;</span><span class="p">)</span>
+<span class="n">dnf_log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;dnf&quot;</span><span class="p">)</span>
+
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">atexit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">fcntl</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="kn">import</span> <span class="n">glob</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+
+<span class="c1">#import libdnf5 as dnf5</span>
+<span class="c1">#import dnf.logging</span>
+<span class="c1">#import librepo</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pylorax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pylorax</span><span class="w"> </span><span class="kn">import</span> <span class="n">DRACUT_DEFAULT</span><span class="p">,</span> <span class="n">ROOTFSTYPES</span><span class="p">,</span> <span class="n">log_selinux_state</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pylorax.cmdline</span><span class="w"> </span><span class="kn">import</span> <span class="n">lorax_parser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pylorax.dnfbase</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_dnf_base_object</span>
+
+<div class="viewcode-block" id="exit_handler">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.lorax.exit_handler">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">exit_handler</span><span class="p">(</span><span class="n">tempdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle cleanup of tmpdir, if it still exists</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tempdir</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tempdir</span><span class="p">):</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Cleaning up tempdir - </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">tempdir</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">tempdir</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="remove_tempdirs">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.lorax.remove_tempdirs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_tempdirs</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Delete all unlocked tempdirs under tempfile.gettempdir</span>
+
+<span class="sd">    When lorax crashes it can leave behind tempdirs, which cannot be cleaned up by</span>
+<span class="sd">    systemd-tmpfiles (SELinux restricts a complete cleanup).</span>
+
+<span class="sd">    So we lock them while in use and cleanup all the ones that are not locked</span>
+<span class="sd">    when lorax starts.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempfile</span><span class="o">.</span><span class="n">gettempdir</span><span class="p">(),</span> <span class="s2">&quot;lorax.*&quot;</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">dir_fd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">O_RDONLY</span><span class="o">|</span><span class="n">os</span><span class="o">.</span><span class="n">O_DIRECTORY</span><span class="o">|</span><span class="n">os</span><span class="o">.</span><span class="n">O_CLOEXEC</span><span class="p">)</span>
+            <span class="n">fcntl</span><span class="o">.</span><span class="n">flock</span><span class="p">(</span><span class="n">dir_fd</span><span class="p">,</span> <span class="n">fcntl</span><span class="o">.</span><span class="n">LOCK_EX</span> <span class="o">|</span> <span class="n">fcntl</span><span class="o">.</span><span class="n">LOCK_NB</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+            <span class="c1"># lock failed, skip this directory</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">dir_fd</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="c1"># Lock succeeded, remove the directory</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Removing old tempdir </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">dir_fd</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="setup_logging">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.lorax.setup_logging">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_logging</span><span class="p">(</span><span class="n">opts</span><span class="p">):</span>
+    <span class="n">pylorax</span><span class="o">.</span><span class="n">setup_logging</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">logfile</span><span class="p">,</span> <span class="n">log</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.lorax.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">lorax_parser</span><span class="p">(</span><span class="n">DRACUT_DEFAULT</span><span class="p">)</span>
+    <span class="n">opts</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+    <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Lorax v</span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">pylorax</span><span class="o">.</span><span class="n">vernum</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">source</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">repos</span><span class="p">:</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;--source, --repo, or both are required.&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">force</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">outputdir</span><span class="p">):</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;output directory </span><span class="si">%s</span><span class="s2"> should not exist.&quot;</span> <span class="o">%</span> <span class="n">opts</span><span class="o">.</span><span class="n">outputdir</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">logfile</span><span class="p">)):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">logfile</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">sharedir</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">sharedir</span><span class="p">):</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;sharedir </span><span class="si">%s</span><span class="s2"> doesn&#39;t exist.&quot;</span> <span class="o">%</span> <span class="n">opts</span><span class="o">.</span><span class="n">sharedir</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">config</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">config</span><span class="p">):</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;config file </span><span class="si">%s</span><span class="s2"> doesn&#39;t exist.&quot;</span> <span class="o">%</span> <span class="n">opts</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_args</span> <span class="ow">and</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_conf</span><span class="p">:</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;argument --dracut-arg: not allowed with argument --dracut-conf&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_conf</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">dracut_conf</span><span class="p">):</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;dracut config file </span><span class="si">%s</span><span class="s2"> doesn&#39;t exist.&quot;</span> <span class="o">%</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_conf</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">rootfs_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ROOTFSTYPES</span><span class="p">:</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;--rootfs-type must be one of </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ROOTFSTYPES</span><span class="p">))</span>
+
+    <span class="n">setup_logging</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
+
+    <span class="n">log_selinux_state</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">workdir</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">tmp</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">tmp</span><span class="p">)</span>
+
+        <span class="n">tempfile</span><span class="o">.</span><span class="n">tempdir</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">tmp</span>
+
+        <span class="c1"># Remove any orphaned lorax tempdirs</span>
+        <span class="n">remove_tempdirs</span><span class="p">()</span>
+
+        <span class="c1"># create the temporary directory for lorax</span>
+        <span class="n">tempdir</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;lorax.&quot;</span><span class="p">)</span>
+
+        <span class="c1"># register an exit handler to cleanup the temporary directory</span>
+        <span class="n">atexit</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">exit_handler</span><span class="p">,</span> <span class="n">tempdir</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># NOTE: workdir is not cleaned up on exit</span>
+        <span class="n">tempdir</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">workdir</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tempdir</span><span class="p">):</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">tempdir</span><span class="p">)</span>
+
+        <span class="c1"># Remove any orphaned lorax tempdirs</span>
+        <span class="n">remove_tempdirs</span><span class="p">()</span>
+
+    <span class="n">installtree</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempdir</span><span class="p">,</span> <span class="s2">&quot;installtree&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">installtree</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">installtree</span><span class="p">)</span>
+    <span class="n">dnftempdir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tempdir</span><span class="p">,</span> <span class="s2">&quot;dnf&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dnftempdir</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">dnftempdir</span><span class="p">)</span>
+
+    <span class="c1"># Obtain an exclusive lock on the tempdir</span>
+    <span class="n">dir_fd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">tempdir</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">O_RDONLY</span><span class="o">|</span><span class="n">os</span><span class="o">.</span><span class="n">O_DIRECTORY</span><span class="o">|</span><span class="n">os</span><span class="o">.</span><span class="n">O_CLOEXEC</span><span class="p">)</span>
+    <span class="n">fcntl</span><span class="o">.</span><span class="n">flock</span><span class="p">(</span><span class="n">dir_fd</span><span class="p">,</span> <span class="n">fcntl</span><span class="o">.</span><span class="n">LOCK_EX</span> <span class="o">|</span> <span class="n">fcntl</span><span class="o">.</span><span class="n">LOCK_NB</span><span class="p">)</span>
+
+    <span class="n">dnfbase</span> <span class="o">=</span> <span class="n">get_dnf_base_object</span><span class="p">(</span><span class="n">installtree</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">mirrorlist</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">repos</span><span class="p">,</span>
+                                  <span class="n">opts</span><span class="o">.</span><span class="n">enablerepos</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">disablerepos</span><span class="p">,</span>
+                                  <span class="n">dnftempdir</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">proxy</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">cachedir</span><span class="p">,</span>
+                                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">logfile</span><span class="p">),</span> <span class="ow">not</span> <span class="n">opts</span><span class="o">.</span><span class="n">noverifyssl</span><span class="p">,</span>
+                                  <span class="n">opts</span><span class="o">.</span><span class="n">dnfplugins</span><span class="p">,</span> <span class="n">basearch</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">buildarch</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">dnfbase</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">dir_fd</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;error: unable to create the dnf base object&quot;</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">parsed_add_template_vars</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">kv</span> <span class="ow">in</span> <span class="n">opts</span><span class="o">.</span><span class="n">add_template_vars</span><span class="p">:</span>
+        <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">kv</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">&#39;=&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing &#39;=&#39; for key=value in </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">kv</span><span class="p">)</span>
+        <span class="n">parsed_add_template_vars</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+
+    <span class="n">parsed_add_arch_template_vars</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">kv</span> <span class="ow">in</span> <span class="n">opts</span><span class="o">.</span><span class="n">add_arch_template_vars</span><span class="p">:</span>
+        <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">kv</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">&#39;=&#39;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">t</span> <span class="o">==</span> <span class="s1">&#39;&#39;</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing &#39;=&#39; for key=value in </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">kv</span><span class="p">)</span>
+        <span class="n">parsed_add_arch_template_vars</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">v</span>
+
+    <span class="k">if</span> <span class="s1">&#39;SOURCE_DATE_EPOCH&#39;</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using SOURCE_DATE_EPOCH=</span><span class="si">%s</span><span class="s2"> as the current time.&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;SOURCE_DATE_EPOCH&quot;</span><span class="p">])</span>
+
+    <span class="c1"># run lorax</span>
+    <span class="n">lorax</span> <span class="o">=</span> <span class="n">pylorax</span><span class="o">.</span><span class="n">Lorax</span><span class="p">()</span>
+    <span class="n">lorax</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span><span class="n">conf_file</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
+    <span class="n">lorax</span><span class="o">.</span><span class="n">conf</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;lorax&quot;</span><span class="p">,</span> <span class="s2">&quot;logdir&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">logfile</span><span class="p">))</span>
+
+    <span class="c1"># Override the config file&#39;s template sharedir</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">sharedir</span><span class="p">:</span>
+        <span class="n">lorax</span><span class="o">.</span><span class="n">conf</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;lorax&quot;</span><span class="p">,</span> <span class="s2">&quot;sharedir&quot;</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">sharedir</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">lorax</span><span class="o">.</span><span class="n">conf</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lorax&quot;</span><span class="p">,</span> <span class="s2">&quot;logdir&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="s1">&#39;/lorax.conf&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">lorax</span><span class="o">.</span><span class="n">conf</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+    <span class="c1"># Use a dracut config file instead of the default arguments</span>
+    <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_conf</span><span class="p">:</span>
+        <span class="n">user_dracut_args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;--conf </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_conf</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">user_dracut_args</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">dracut_args</span>
+
+    <span class="n">lorax</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">dnfbase</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">product</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">release</span><span class="p">,</span>
+              <span class="n">opts</span><span class="o">.</span><span class="n">variant</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">bugurl</span><span class="p">,</span> <span class="n">opts</span><span class="o">.</span><span class="n">isfinal</span><span class="p">,</span>
+              <span class="n">workdir</span><span class="o">=</span><span class="n">tempdir</span><span class="p">,</span> <span class="n">outputdir</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">outputdir</span><span class="p">,</span> <span class="n">buildarch</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">buildarch</span><span class="p">,</span>
+              <span class="n">volid</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">volid</span><span class="p">,</span> <span class="n">domacboot</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">domacboot</span><span class="p">,</span> <span class="n">doupgrade</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">doupgrade</span><span class="p">,</span>
+              <span class="n">installpkgs</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">installpkgs</span><span class="p">,</span> <span class="n">excludepkgs</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">excludepkgs</span><span class="p">,</span>
+              <span class="n">size</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">rootfs_size</span><span class="p">,</span>
+              <span class="n">add_templates</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">add_templates</span><span class="p">,</span>
+              <span class="n">add_template_vars</span><span class="o">=</span><span class="n">parsed_add_template_vars</span><span class="p">,</span>
+              <span class="n">add_arch_templates</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">add_arch_templates</span><span class="p">,</span>
+              <span class="n">add_arch_template_vars</span><span class="o">=</span><span class="n">parsed_add_arch_template_vars</span><span class="p">,</span>
+              <span class="n">remove_temp</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">verify</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">verify</span><span class="p">,</span>
+              <span class="n">user_dracut_args</span><span class="o">=</span><span class="n">user_dracut_args</span><span class="p">,</span>
+              <span class="n">rootfs_type</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">rootfs_type</span><span class="p">,</span>
+              <span class="n">skip_branding</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">skip_branding</span><span class="p">)</span>
+
+    <span class="c1"># Release the lock on the tempdir</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">dir_fd</span><span class="p">)</span></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Red Hat, Inc..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

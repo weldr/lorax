@@ -1,0 +1,481 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pylorax.cmdline package &mdash; Lorax 46.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=03cfa1a5" />
+
+  
+      <script src="_static/documentation_options.js?v=dc6f3965"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="pylorax package" href="pylorax.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Lorax
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction to Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro.html#before-lorax">Before Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lorax.html">Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="livemedia-creator.html">livemedia-creator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mkksiso.html">mkksiso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="product-images.html">Product and Updates Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="image-minimizer.html">image-minimizer</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="modules.html">src</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="pylorax.html">pylorax package</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="pylorax.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">pylorax.cmdline package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#submodules">Submodules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.base">pylorax.base module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.buildstamp">pylorax.buildstamp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.creator">pylorax.creator module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.decorators">pylorax.decorators module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.discinfo">pylorax.discinfo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.dnfbase">pylorax.dnfbase module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.dnfhelper">pylorax.dnfhelper module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.executils">pylorax.executils module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.imgutils">pylorax.imgutils module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.installer">pylorax.installer module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.ltmpl">pylorax.ltmpl module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.monitor">pylorax.monitor module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.mount">pylorax.mount module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.output">pylorax.output module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.sysutils">pylorax.sysutils module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.treebuilder">pylorax.treebuilder module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax.treeinfo">pylorax.treeinfo module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="pylorax.html#module-pylorax">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Lorax</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="modules.html">src</a></li>
+          <li class="breadcrumb-item"><a href="pylorax.html">pylorax package</a></li>
+      <li class="breadcrumb-item active">pylorax.cmdline package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/pylorax.cmdline.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pylorax-cmdline-package">
+<h1>pylorax.cmdline package<a class="headerlink" href="#pylorax-cmdline-package" title="Link to this heading">¶</a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-pylorax.cmdline.livemedia">
+<span id="pylorax-cmdline-livemedia-module"></span><h2>pylorax.cmdline.livemedia module<a class="headerlink" href="#module-pylorax.cmdline.livemedia" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.livemedia.main">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.livemedia.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/livemedia.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.livemedia.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-pylorax.cmdline.lorax">
+<span id="pylorax-cmdline-lorax-module"></span><h2>pylorax.cmdline.lorax module<a class="headerlink" href="#module-pylorax.cmdline.lorax" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.lorax.exit_handler">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.lorax.</span></span><span class="sig-name descname"><span class="pre">exit_handler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tempdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/lorax.html#exit_handler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.lorax.exit_handler" title="Link to this definition">¶</a></dt>
+<dd><p>Handle cleanup of tmpdir, if it still exists</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.lorax.main">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.lorax.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/lorax.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.lorax.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.lorax.remove_tempdirs">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.lorax.</span></span><span class="sig-name descname"><span class="pre">remove_tempdirs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/lorax.html#remove_tempdirs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.lorax.remove_tempdirs" title="Link to this definition">¶</a></dt>
+<dd><p>Delete all unlocked tempdirs under tempfile.gettempdir</p>
+<p>When lorax crashes it can leave behind tempdirs, which cannot be cleaned up by
+systemd-tmpfiles (SELinux restricts a complete cleanup).</p>
+<p>So we lock them while in use and cleanup all the ones that are not locked
+when lorax starts.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.lorax.setup_logging">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.lorax.</span></span><span class="sig-name descname"><span class="pre">setup_logging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/lorax.html#setup_logging"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.lorax.setup_logging" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-pylorax.cmdline.minimizer">
+<span id="pylorax-cmdline-minimizer-module"></span><h2>pylorax.cmdline.minimizer module<a class="headerlink" href="#module-pylorax.cmdline.minimizer" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.minimizer.</span></span><span class="sig-name descname"><span class="pre">ImageMinimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dryrun</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.add_directory">
+<span class="sig-name descname"><span class="pre">add_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dirname</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.add_directory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.add_directory" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.add_pattern">
+<span class="sig-name descname"><span class="pre">add_pattern</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.add_pattern"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.add_pattern" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.add_pattern_rpm">
+<span class="sig-name descname"><span class="pre">add_pattern_rpm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rpms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.add_pattern_rpm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.add_pattern_rpm" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.drops">
+<span class="sig-name descname"><span class="pre">drops</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.drops" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.drops_rpm">
+<span class="sig-name descname"><span class="pre">drops_rpm</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.drops_rpm" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.dryrun">
+<span class="sig-name descname"><span class="pre">dryrun</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.dryrun" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.filename" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.filter">
+<span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.filter" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.parse_line">
+<span class="sig-name descname"><span class="pre">parse_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.parse_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.parse_line" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.prefix" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.remove" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.remove_rpm">
+<span class="sig-name descname"><span class="pre">remove_rpm</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#ImageMinimizer.remove_rpm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.remove_rpm" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.ts">
+<span class="sig-name descname"><span class="pre">ts</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.ts" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.verbose">
+<span class="sig-name descname"><span class="pre">verbose</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.verbose" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.ImageMinimizer.visited">
+<span class="sig-name descname"><span class="pre">visited</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#pylorax.cmdline.minimizer.ImageMinimizer.visited" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.main">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.minimizer.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.minimizer.parse_options">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.minimizer.</span></span><span class="sig-name descname"><span class="pre">parse_options</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/minimizer.html#parse_options"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.minimizer.parse_options" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-pylorax.cmdline.mkefiboot">
+<span id="pylorax-cmdline-mkefiboot-module"></span><h2>pylorax.cmdline.mkefiboot module<a class="headerlink" href="#module-pylorax.cmdline.mkefiboot" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkefiboot.macmunge">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkefiboot.</span></span><span class="sig-name descname"><span class="pre">macmunge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">imgfile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkefiboot.html#macmunge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkefiboot.macmunge" title="Link to this definition">¶</a></dt>
+<dd><p>&quot;bless&quot; the EFI bootloader inside the given Mac EFI boot image, by
+writing its inode info into the HFS+ volume header.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkefiboot.main">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkefiboot.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkefiboot.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkefiboot.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkefiboot.mkefiboot">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkefiboot.</span></span><span class="sig-name descname"><span class="pre">mkefiboot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bootdir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkefiboot.html#mkefiboot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkefiboot.mkefiboot" title="Link to this definition">¶</a></dt>
+<dd><p>Make an EFI boot image with the contents of bootdir in EFI/BOOT</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkefiboot.mkefidisk">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkefiboot.</span></span><span class="sig-name descname"><span class="pre">mkefidisk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">efiboot</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkefiboot.html#mkefidisk"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkefiboot.mkefidisk" title="Link to this definition">¶</a></dt>
+<dd><p>Make a bootable EFI disk image out of the given EFI boot image.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkefiboot.mkmacboot">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkefiboot.</span></span><span class="sig-name descname"><span class="pre">mkmacboot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bootdir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">product</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Generic'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">diskname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkefiboot.html#mkmacboot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkefiboot.mkmacboot" title="Link to this definition">¶</a></dt>
+<dd><p>Make an EFI boot image for Apple's EFI implementation</p>
+</dd></dl>
+
+</section>
+<section id="module-pylorax.cmdline.mkksiso">
+<span id="pylorax-cmdline-mkksiso-module"></span><h2>pylorax.cmdline.mkksiso module<a class="headerlink" href="#module-pylorax.cmdline.mkksiso" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.AlterKernelArgs">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">AlterKernelArgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernel_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rm_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#AlterKernelArgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.AlterKernelArgs" title="Link to this definition">¶</a></dt>
+<dd><p>Modify the kernel argument OrderedDict</p>
+<p>This first removes all arguments listed in rm_args. It will ignore
+arguments that are not present.</p>
+<p>It then extends the arguments listed in the add_args dictionary if they are
+already present, otherwise it adds them to kernel_args</p>
+<p>It returns the modified kernel_args OrderedDict.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.CheckBigFiles">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">CheckBigFiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">add_paths</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#CheckBigFiles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.CheckBigFiles" title="Link to this definition">¶</a></dt>
+<dd><p>Check file size and filename length for problems</p>
+<p>Returns True if any file exceeds 4GiB
+Raises a RuntimeError if any filename is longer than MAX_FNAME
+This examines all the files included, so may take some time.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.CheckDiscinfo">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">CheckDiscinfo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#CheckDiscinfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.CheckDiscinfo" title="Link to this definition">¶</a></dt>
+<dd><p>If the ISO contains a .discinfo file, check the arch against the host arch</p>
+<p>Raises a RuntimeError if the arch does not match</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.EditGrub2">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">EditGrub2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rm_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#EditGrub2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.EditGrub2" title="Link to this definition">¶</a></dt>
+<dd><p>Modify the cmdline for GRUB2 UEFI and BIOS config files
+Add the new arguments and change existing volid if requested</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.EditIsolinux">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">EditIsolinux</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rm_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#EditIsolinux"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.EditIsolinux" title="Link to this definition">¶</a></dt>
+<dd><p>Modify the cmdline for an isolinux.cfg
+Remove args, add new arguments and change existing volid if requested</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.EditS390">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">EditS390</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rm_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#EditS390"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.EditS390" title="Link to this definition">¶</a></dt>
+<dd><p>Modify the cmdline for s390 config files
+Add the new arguments and change existing volid if requested</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.ExtractISOFiles">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">ExtractISOFiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isopath</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#ExtractISOFiles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.ExtractISOFiles" title="Link to this definition">¶</a></dt>
+<dd><p>Extract the given files (which must exist on the iso) into the temporary
+directory.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.GetCmdline">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">GetCmdline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commands</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#GetCmdline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.GetCmdline" title="Link to this definition">¶</a></dt>
+<dd><p>Get the cmdline portion of a line that starts with a command</p>
+<p>returns the indented command prefix, and the cmdline.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.GetISODetails">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">GetISODetails</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isopath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#GetISODetails"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.GetISODetails" title="Link to this definition">¶</a></dt>
+<dd><p>Use xorriso to list the contents of the iso and get the volume id</p>
+<p>Metadata about the iso is output to stderr, file listing is sent to stdout.</p>
+<p>Returns a tuple of volume id, and the list of files on the iso</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.ImplantMD5">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">ImplantMD5</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_iso</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#ImplantMD5"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.ImplantMD5" title="Link to this definition">¶</a></dt>
+<dd><p>Add md5 checksums to the final iso</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.JoinKernelArgs">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">JoinKernelArgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernel_args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#JoinKernelArgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.JoinKernelArgs" title="Link to this definition">¶</a></dt>
+<dd><p>Return a string of quoted kernel arguments and values</p>
+<p>The dictionary is the output from SplitCmdline.
+Values with spaces are quoted with &quot;&quot;</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.ListKernelArgs">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">ListKernelArgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernel_args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#ListKernelArgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.ListKernelArgs" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of quoted kernel arguments and values</p>
+<p>The dictionary is the output from SplitCmdline.
+Values with spaces are quoted with &quot;&quot;</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.MakeKickstartISO">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">MakeKickstartISO</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_iso</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_iso</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">updates_image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_paths</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmdline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rm_args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_volid</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace_list</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">implantmd5</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_efi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_date_epoch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#MakeKickstartISO"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.MakeKickstartISO" title="Link to this definition">¶</a></dt>
+<dd><p>Make a kickstart ISO from a boot.iso or dvd</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.RebuildEFIBoot">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">RebuildEFIBoot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_iso</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#RebuildEFIBoot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.RebuildEFIBoot" title="Link to this definition">¶</a></dt>
+<dd><p>On x86 the efiboot.img needs to be rebuilt from the new /EFI/BOOT/ files</p>
+<p>returns new efiboot.img file with a temporary name.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.RebuildS390CDBoot">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">RebuildS390CDBoot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tmpdir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#RebuildS390CDBoot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.RebuildS390CDBoot" title="Link to this definition">¶</a></dt>
+<dd><p>On s390x the cdboot.img needs to be rebuilt with the new cmdline arguments</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.SplitCmdline">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">SplitCmdline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmdline</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#SplitCmdline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.SplitCmdline" title="Link to this definition">¶</a></dt>
+<dd><p>Split the commandline into an OrderedDict of arguments</p>
+<p>If the argument appears multiple times its entry will have a list of the values,
+and its position in the dictionary will be that of the first occurrence.
+If the argument has no value its entry will be [None]
+Arguments with a single value will be [VALUE]</p>
+<p>Quotes strings are maintained, and values may contain equals signs which
+will be preserved.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.WrapKernelArgs">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">WrapKernelArgs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kernel_args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">80</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#WrapKernelArgs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.WrapKernelArgs" title="Link to this definition">¶</a></dt>
+<dd><p>Return a wordwrapped string</p>
+<p>It breaks the lines at spaces inbetween commands,
+preserving quoted strings verbatim.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.main">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.quote">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">quote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#quote"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.quote" title="Link to this definition">¶</a></dt>
+<dd><p>Return a quoted string if it contains spaces.
+Otherwise just return the string.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.setup_arg_parser">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">setup_arg_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#setup_arg_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.setup_arg_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Return argparse.Parser object of cmdline.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.mkksiso.udev_escape">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.mkksiso.</span></span><span class="sig-name descname"><span class="pre">udev_escape</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline/mkksiso.html#udev_escape"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.mkksiso.udev_escape" title="Link to this definition">¶</a></dt>
+<dd><p>Escape the volume id label characters so they can be used on the ISO</p>
+</dd></dl>
+
+</section>
+<section id="module-pylorax.cmdline">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-pylorax.cmdline" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.lmc_parser">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.</span></span><span class="sig-name descname"><span class="pre">lmc_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dracut_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline.html#lmc_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.lmc_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Return a ArgumentParser object for live-media-creator.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pylorax.cmdline.lorax_parser">
+<span class="sig-prename descclassname"><span class="pre">pylorax.cmdline.</span></span><span class="sig-name descname"><span class="pre">lorax_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dracut_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/pylorax/cmdline.html#lorax_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pylorax.cmdline.lorax_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Return the ArgumentParser for lorax</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pylorax.html" class="btn btn-neutral float-left" title="pylorax package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Red Hat, Inc..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

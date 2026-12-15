@@ -1,4 +1,5 @@
-.\" Man page generated from reStructuredText.
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.23 manpage writer.
 .
 .
 .nr rst2man-indent-level 0
@@ -27,19 +28,19 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "LORAX" "1" "Aug 12, 2024" "41.3" "Lorax"
+.TH "LORAX" "1" "Dec 15, 2026" "46.4" "Lorax"
 .SH NAME
 lorax \- Lorax Documentation
 .INDENT 0.0
 .TP
 .B Authors
-Brian C. Lane <\X'tty: link mailto:bcl@redhat.com'\fI\%bcl@redhat.com\fP\X'tty: link'>
+Brian C. Lane <\%<bcl@\:redhat\:.com>>
 .UNINDENT
 .sp
 \(dqI am the Lorax.  I speak for the trees [and images].\(dq
 .sp
-The \X'tty: link https://github.com/rhinstaller/lorax'\fI\%lorax\fP\X'tty: link' tool is used to create the
-\X'tty: link https://github.com/rhinstaller/anaconda'\fI\%Anaconda\fP\X'tty: link' installer boot.iso as
+The lorax \%<https://\:github\:.com/\:rhinstaller/\:lorax> tool is used to create the
+Anaconda \%<https://\:github\:.com/\:rhinstaller/\:anaconda> installer boot.iso as
 well as the basic release tree, and .treeinfo metadata file. Its dependencies
 are fairly light\-weight because it needs to be able to run in a mock chroot
 environment. It is best to run lorax from the same release as is being targeted
@@ -53,8 +54,7 @@ Create the Anaconda boot.iso
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 usage: lorax [\-h] \-p PRODUCT \-v VERSION \-r RELEASE [\-s REPOSITORY] [\-\-repo REPOSITORY] [\-m REPOSITORY]
              [\-t VARIANT] [\-b URL] [\-\-isfinal] [\-c CONFIGFILE] [\-\-proxy HOST] [\-i PACKAGE] [\-e PACKAGE]
              [\-\-buildarch ARCH] [\-\-volid VOLID] [\-\-macboot] [\-\-nomacboot] [\-\-noupgrade]
@@ -66,8 +66,7 @@ usage: lorax [\-h] \-p PRODUCT \-v VERSION \-r RELEASE [\-s REPOSITORY] [\-\-rep
              [\-\-skip\-branding] [\-\-rootfs\-type ROOTFSTYPE] [\-\-dracut\-conf DRACUT_CONF]
              [\-\-dracut\-arg DRACUT_ARGS] [\-V]
              OUTPUTDIR
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Positional Arguments
@@ -97,38 +96,38 @@ release information
 .B \-s, \-\-source
 source repository (may be listed multiple times)
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-repo
 source dnf repository file
 .sp
-Default: []
+Default: \fB[]\fP
 .UNINDENT
-.SS Named Arguments
+.SS optional arguments
 .INDENT 0.0
 .TP
 .B \-m, \-\-mirrorlist
 mirrorlist repository (may be listed multiple times)
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-t, \-\-variant
 variant name
 .sp
-Default: \(dq\(dq
+Default: \fB\(aq\(aq\fP
 .TP
 .B \-b, \-\-bugurl
 bug reporting URL for the product
 .sp
-Default: \(dqyour distribution provided bug reporting tool\(dq
+Default: \fB\(aqyour distribution provided bug reporting tool\(aq\fP
 .TP
 .B \-\-isfinal
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-c, \-\-config
 config file
 .sp
-Default: \(dq/etc/lorax/lorax.conf\(dq
+Default: \fB\(aq/etc/lorax/lorax.conf\(aq\fP
 .TP
 .B \-\-proxy
 repo proxy url:port
@@ -136,12 +135,12 @@ repo proxy url:port
 .B \-i, \-\-installpkgs
 package glob to install before runtime\-install.tmpl runs. (may be listed multiple times)
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-e, \-\-excludepkgs
 package glob to remove before runtime\-install.tmpl runs. (may be listed multiple times)
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-buildarch
 build architecture
@@ -160,17 +159,17 @@ Do not create a Mac bootable iso
 Default: False
 .TP
 .B \-\-noupgrade
-Default: True
+Default: \fBTrue\fP
 .TP
 .B \-\-logfile
 Path to logfile
 .sp
-Default: ./lorax.log
+Default: \fB\&./lorax.log\fP
 .TP
 .B \-\-tmp
 Top level temporary directory
 .sp
-Default: \(dq/var/tmp/lorax\(dq
+Default: \fB\(aq/var/tmp/lorax\(aq\fP
 .TP
 .B \-\-cachedir
 DNF cache directory. Default is a temporary dir.
@@ -181,32 +180,32 @@ Work directory, overrides \-\-tmp. Default is a temporary dir under /var/tmp/lor
 .B \-\-force
 Run even when the destination directory exists
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-add\-template
 Additional template for runtime image
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-add\-template\-var
 Set variable for runtime image template
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-add\-arch\-template
 Additional template for architecture\-specific image
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-add\-arch\-template\-var
 Set variable for architecture\-specific image
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-noverify
 Do not verify the install root
 .sp
-Default: True
+Default: \fBTrue\fP
 .TP
 .B \-\-sharedir
 Directory containing all the templates. Overrides config file sharedir
@@ -214,42 +213,42 @@ Directory containing all the templates. Overrides config file sharedir
 .B \-\-enablerepo
 Names of repos to enable
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-disablerepo
 Names of repos to disable
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-rootfs\-size
 Size of root filesystem in GiB. Defaults to 2.
 .sp
-Default: 2
+Default: \fB2\fP
 .TP
 .B \-\-noverifyssl
 Do not verify SSL certificates
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-dnfplugin
 Enable a DNF plugin by name/glob, or * to enable all of them.
 .sp
-Default: []
+Default: \fB[]\fP
 .TP
 .B \-\-squashfs\-only
 Ignored, provided for backward compatibility.
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-skip\-branding
 Disable automatic branding package selection. Use \-\-installpkgs to add custom branding.
 .sp
-Default: False
+Default: \fBFalse\fP
 .TP
 .B \-\-rootfs\-type
 Type of rootfs: squashfs,squashfs\-ext4,erofs,erofs\-ext4
 .sp
-Default: \(dqsquashfs\(dq
+Default: \fB\(aqsquashfs\(aq\fP
 .UNINDENT
 .SS dracut arguments: (default: )
 .INDENT 0.0
@@ -266,8 +265,7 @@ Run this as root to create a boot.iso in \fB\&./results/\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf install lorax
 setenforce 0
 lorax \-p Fedora \-v 38 \-r 38 \e
@@ -275,8 +273,7 @@ lorax \-p Fedora \-v 38 \-r 38 \e
 \-s http://dl.fedoraproject.org/pub/fedora/linux/updates/38/Everything/x86_64/ \e
 \&./results/
 setenforce 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -324,15 +321,15 @@ create the needed loop device nodes. Passing \fB\-\-old\-chroot\fP will use the 
 system where \fB/dev/loop*\fP is setup for you.
 .SH HOW IT WORKS
 .sp
-Lorax uses \X'tty: link https://github.com/rpm-software-management/dnf'\fI\%dnf\fP\X'tty: link' to install
+Lorax uses dnf \%<https://\:github\:.com/\:rpm-software-management/\:dnf> to install
 packages into a temporary directory, sets up configuration files, it then
 removes unneeded files to save space, and creates a squashfs filesystem of the
 files.  The iso is then built using a generic initramfs and the kernel from the
 selected repositories.
 .sp
-To drive these processes Lorax uses a custom template system, based on \X'tty: link http://www.makotemplates.org/'\fI\%Mako
-templates\fP\X'tty: link' with the addition of custom
-commands (documented in \X'tty: link #pylorax.ltmpl.LoraxTemplateRunner'\fI\%pylorax.ltmpl.LoraxTemplateRunner\fP\X'tty: link'). Mako
+To drive these processes Lorax uses a custom template system, based on Mako
+templates \%<http://\:www\:.makotemplates\:.org/> with the addition of custom
+commands (documented in \fBpylorax.ltmpl.LoraxTemplateRunner\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner>). Mako
 supports \fB%if/%endif\fP blocks as well as free\-form python code inside \fB<%
 %>\fP tags and variable substitution with \fB${}\fP\&. The default templates are
 shipped with lorax in \fB/usr/share/lorax/templates.d/99\-generic/\fP and use the
@@ -353,25 +350,25 @@ unneeded services are disabled, some of which can interfere with the
 installation. A number of template commands are used here:
 .INDENT 0.0
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.append'\fI\%append\fP\X'tty: link' to add text to a file.
+\fBappend\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.append> to add text to a file.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.chmod'\fI\%chmod\fP\X'tty: link' changes the file\(aqs mode.
+\fBchmod\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.chmod> changes the file\(aqs mode.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.install'\fI\%install\fP\X'tty: link' to install a file into the installroot.
+\fBinstall\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.install> to install a file into the installroot.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.mkdir'\fI\%mkdir\fP\X'tty: link' makes a new directory.
+\fBmkdir\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.mkdir> makes a new directory.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.move'\fI\%move\fP\X'tty: link' to move a file into the installroot
+\fBmove\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.move> to move a file into the installroot
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.replace'\fI\%replace\fP\X'tty: link' does text substitution in a file
+\fBreplace\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.replace> does text substitution in a file
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.remove'\fI\%remove\fP\X'tty: link' deletes a file
+\fBremove\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.remove> deletes a file
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.runcmd'\fI\%runcmd\fP\X'tty: link' run arbitrary commands.
+\fBruncmd\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.runcmd> run arbitrary commands.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.symlink'\fI\%symlink\fP\X'tty: link' creates a symlink
+\fBsymlink\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.symlink> creates a symlink
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.systemctl'\fI\%systemctl\fP\X'tty: link' runs systemctl in the installroot
+\fBsystemctl\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.systemctl> runs systemctl in the installroot
 .UNINDENT
 .SS runtime\-cleanup.tmpl
 .sp
@@ -379,26 +376,26 @@ The \fBruntime\-cleanup.tmpl\fP template is used to remove files that aren\(aqt 
 by the installation environment. In addition to the \fBremove\fP template command it uses:
 .INDENT 0.0
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.removepkg'\fI\%removepkg\fP\X'tty: link'
+\fBremovepkg\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.removepkg>
 remove all of a specific package\(aqs contents. A package may be pulled in as a dependency, but
 not really used. eg. sound support.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.removefrom'\fI\%removefrom\fP\X'tty: link'
+\fBremovefrom\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.removefrom>
 Removes some files from a package. A file glob can be used, or the \-\-allbut option to
 remove everything except a select few.
 .IP \(bu 2
-\X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.removekmod'\fI\%removekmod\fP\X'tty: link'
+\fBremovekmod\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.removekmod>
 Removes kernel modules
 .UNINDENT
 .SS The install.img root filesystem
 .sp
-\fBNOTE:\fP
+\fBNote:\fP
 .INDENT 0.0
 .INDENT 3.5
 The erofs options are still experimental.  They require dracut\-103 or later
 in order for the iso to boot, and the kernel erofs driver must support the
 compression type selected.
-For more information see the \X'tty: link https://erofs.docs.kernel.org/en/latest/'\fI\%erofs website\fP\X'tty: link'\&.
+For more information see the erofs website \%<https://\:erofs\:.docs\:.kernel\:.org/\:en/\:latest/>\&.
 .UNINDENT
 .UNINDENT
 .sp
@@ -435,13 +432,11 @@ example to use lz4 with extra options create a lorax.conf file with:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 [compression.erofs]
 type = lz4
 args = \-E dedupe,all\-fragments \-C 65536
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -449,11 +444,9 @@ And run the build with:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 lorax \-c ./lorax.conf \-\-rootfs\-type erofs ...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS iso creation
@@ -463,7 +456,7 @@ on the architecture that the iso is being created for. They are also stored in
 \fB/usr/share/lorax/templates.d/99\-generic\fP and are named after the arch, like
 \fBx86.tmpl\fP and \fBaarch64.tmpl\fP\&. They handle creation of the tree, copying
 configuration template files, configuration variable substitution, treeinfo
-metadata (via the \X'tty: link #pylorax.ltmpl.LoraxTemplateRunner.treeinfo'\fI\%treeinfo\fP\X'tty: link'
+metadata (via the \fBtreeinfo\fP \%<#\:pylorax\:.ltmpl\:.LoraxTemplateRunner\:.treeinfo>
 template command). Kernel and initrd are copied from the installroot to their
 final locations and then xorrisofs is run to create the boot.iso
 .SH CUSTOM TEMPLATES
@@ -474,9 +467,8 @@ make a copy of them and place them into another directory under \fBtemplates.d\f
 and they will be used instead if their sort order is below all other directories. This
 allows multiple packages to ship lorax templates without conflict. You can (and probably
 should) select the specific template directory by passing \fB\-\-sharedir\fP to lorax.
-.SH AUTHOR
+.SH Author
 Weldr Team
-.SH COPYRIGHT
-2024, Red Hat, Inc.
-.\" Generated by docutils manpage writer.
-.
+.SH Copyright
+2026, Red Hat, Inc.
+.\" End of generated man page.

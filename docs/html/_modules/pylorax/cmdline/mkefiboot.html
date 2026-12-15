@@ -1,0 +1,293 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pylorax.cmdline.mkefiboot &mdash; Lorax 46.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=03cfa1a5" />
+
+  
+      <script src="../../../_static/documentation_options.js?v=dc6f3965"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Lorax
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html">Introduction to Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html#before-lorax">Before Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../lorax.html">Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../livemedia-creator.html">livemedia-creator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../mkksiso.html">mkksiso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../product-images.html">Product and Updates Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../image-minimizer.html">image-minimizer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">src</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Lorax</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../pylorax.html">pylorax</a></li>
+          <li class="breadcrumb-item"><a href="../cmdline.html">pylorax.cmdline</a></li>
+      <li class="breadcrumb-item active">pylorax.cmdline.mkefiboot</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pylorax.cmdline.mkefiboot</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/python3</span>
+<span class="c1"># mkefiboot - a tool to make EFI boot images</span>
+<span class="c1">#</span>
+<span class="c1"># Copyright (C) 2011-2015  Red Hat, Inc.</span>
+<span class="c1">#</span>
+<span class="c1"># This program is free software; you can redistribute it and/or modify</span>
+<span class="c1"># it under the terms of the GNU General Public License as published by</span>
+<span class="c1"># the Free Software Foundation; either version 2 of the License, or</span>
+<span class="c1"># (at your option) any later version.</span>
+<span class="c1">#</span>
+<span class="c1"># This program is distributed in the hope that it will be useful,</span>
+<span class="c1"># but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="c1"># MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="c1"># GNU General Public License for more details.</span>
+<span class="c1">#</span>
+<span class="c1"># You should have received a copy of the GNU General Public License</span>
+<span class="c1"># along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="c1">#</span>
+<span class="c1"># Red Hat Author(s):  Will Woods &lt;wwoods@redhat.com&gt;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">()</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">()</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span><span class="o">,</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">subprocess</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_call</span><span class="p">,</span> <span class="n">PIPE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pylorax.imgutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">mkdosimg</span><span class="p">,</span> <span class="n">round_to_blocks</span><span class="p">,</span> <span class="n">LoopDev</span><span class="p">,</span> <span class="n">DMDev</span><span class="p">,</span> <span class="n">dm_detach</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pylorax.imgutils</span><span class="w"> </span><span class="kn">import</span> <span class="n">mkhfsimg</span><span class="p">,</span> <span class="n">Mount</span><span class="p">,</span> <span class="n">estimate_size</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span><span class="o">,</span><span class="w"> </span><span class="nn">shutil</span><span class="o">,</span><span class="w"> </span><span class="nn">glob</span>
+
+<div class="viewcode-block" id="mkefiboot">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkefiboot.mkefiboot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mkefiboot</span><span class="p">(</span><span class="n">bootdir</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">label</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;Make an EFI boot image with the contents of bootdir in EFI/BOOT&#39;&#39;&#39;</span>
+    <span class="n">mkdosimg</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">graft</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;EFI/BOOT&#39;</span><span class="p">:</span> <span class="n">bootdir</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="mkmacboot">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkefiboot.mkmacboot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mkmacboot</span><span class="p">(</span><span class="n">bootdir</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">product</span><span class="o">=</span><span class="s1">&#39;Generic&#39;</span><span class="p">,</span>
+              <span class="n">diskname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;Make an EFI boot image for Apple&#39;s EFI implementation&#39;&#39;&#39;</span>
+    <span class="n">graft</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;EFI/BOOT&#39;</span><span class="p">:</span><span class="n">bootdir</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">icon</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">icon</span><span class="p">):</span>
+        <span class="n">graft</span><span class="p">[</span><span class="s1">&#39;.VolumeIcon.icns&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">icon</span>
+    <span class="k">if</span> <span class="n">diskname</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">diskname</span><span class="p">):</span>
+        <span class="n">graft</span><span class="p">[</span><span class="s1">&#39;EFI/BOOT/.disk_label&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">diskname</span>
+    <span class="c1"># shim and grub2 are in 2 places so double the estimate</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="n">estimate_size</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">graft</span><span class="o">=</span><span class="n">graft</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="n">mkhfsimg</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">outfile</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">graft</span><span class="o">=</span><span class="n">graft</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">macmunge</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">product</span><span class="p">)</span></div>
+
+
+<span class="c1"># To make an HFS+ image bootable, we need to fill in parts of the</span>
+<span class="c1"># HFSPlusVolumeHeader structure - specifically, finderInfo[0,1,5].</span>
+<span class="c1"># For details, see Technical Note TN1150: HFS Plus Volume Format</span>
+<span class="c1"># http://developer.apple.com/library/mac/#technotes/tn/tn1150.html</span>
+<span class="c1">#</span>
+<span class="c1"># Additionally, we want to do some fixups to make it play nicely with</span>
+<span class="c1"># the startup disk preferences panel.</span>
+<div class="viewcode-block" id="macmunge">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkefiboot.macmunge">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">macmunge</span><span class="p">(</span><span class="n">imgfile</span><span class="p">,</span> <span class="n">product</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;&quot;bless&quot; the EFI bootloader inside the given Mac EFI boot image, by</span>
+<span class="sd">    writing its inode info into the HFS+ volume header.&#39;&#39;&#39;</span>
+    <span class="c1"># Get the inode number for the boot image and its parent directory</span>
+    <span class="k">with</span> <span class="n">LoopDev</span><span class="p">(</span><span class="n">imgfile</span><span class="p">)</span> <span class="k">as</span> <span class="n">loopdev</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">Mount</span><span class="p">(</span><span class="n">loopdev</span><span class="p">)</span> <span class="k">as</span> <span class="n">mnt</span><span class="p">:</span>
+            <span class="n">shim</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mnt</span><span class="p">,</span> <span class="s1">&#39;EFI/BOOT/BOOT*.EFI&#39;</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">loader</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mnt</span><span class="p">,</span><span class="s1">&#39;EFI/BOOT/grub*.efi&#39;</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">glob</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mnt</span><span class="p">,</span><span class="s1">&#39;EFI/*/grub*.cfg&#39;</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">blessnode</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">stat</span><span class="p">(</span><span class="n">loader</span><span class="p">)</span><span class="o">.</span><span class="n">st_ino</span>
+            <span class="n">dirnode</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">stat</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">loader</span><span class="p">))</span><span class="o">.</span><span class="n">st_ino</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mnt</span><span class="p">,</span><span class="s1">&#39;mach_kernel&#39;</span><span class="p">),</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">kernel</span><span class="p">:</span>
+                <span class="n">kernel</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;Dummy kernel for booting&#39;</span><span class="p">)</span>
+            <span class="n">sysdir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">mnt</span><span class="p">,</span><span class="s1">&#39;System/Library/CoreServices/&#39;</span><span class="p">)</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">sysdir</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sysdir</span><span class="p">,</span><span class="s1">&#39;SystemVersion.plist&#39;</span><span class="p">),</span> <span class="s1">&#39;w&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">plist</span><span class="p">:</span>
+                <span class="n">plist</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">&#39;&#39;&#39;&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="s1">&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;</span>
+<span class="s1">&lt;plist version=&quot;1.0&quot;&gt;</span>
+<span class="s1">&lt;dict&gt;</span>
+<span class="s1">&lt;key&gt;ProductBuildVersion&lt;/key&gt;</span>
+<span class="s1">&lt;string&gt;&lt;/string&gt;</span>
+<span class="s1">&lt;key&gt;ProductName&lt;/key&gt;</span>
+<span class="s1">&lt;string&gt;Linux&lt;/string&gt;</span>
+<span class="s1">&lt;key&gt;ProductVersion&lt;/key&gt;</span>
+<span class="s1">&lt;string&gt;</span><span class="si">%s</span><span class="s1">&lt;/string&gt;</span>
+<span class="s1">&lt;/dict&gt;</span>
+<span class="s1">&lt;/plist&gt;</span>
+<span class="s1">&#39;&#39;&#39;</span> <span class="o">%</span> <span class="p">(</span><span class="n">product</span><span class="p">,))</span>
+            <span class="c1"># NOTE: OSX won&#39;t boot if we hardlink to /EFI/BOOT and grub2</span>
+            <span class="c1"># can&#39;t read the config file if we hardlink the other direction</span>
+            <span class="c1"># So copy the files.</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">shim</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sysdir</span><span class="p">,</span><span class="s1">&#39;boot.efi&#39;</span><span class="p">))</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">loader</span><span class="p">,</span> <span class="n">sysdir</span><span class="p">)</span>
+            <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">sysdir</span><span class="p">)</span>
+
+    <span class="c1"># format data properly (big-endian UInt32)</span>
+    <span class="n">nodedata</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&gt;i&quot;</span><span class="p">,</span> <span class="n">blessnode</span><span class="p">)</span>
+    <span class="n">dirdata</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="s2">&quot;&gt;i&quot;</span><span class="p">,</span> <span class="n">dirnode</span><span class="p">)</span>
+    <span class="c1"># Write it to the volume header</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">imgfile</span><span class="p">,</span> <span class="s2">&quot;r+b&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">img</span><span class="p">:</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mh">0x450</span><span class="p">)</span>      <span class="c1"># HFSPlusVolumeHeader-&gt;finderInfo</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">dirdata</span><span class="p">)</span>   <span class="c1"># finderInfo[0]</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">nodedata</span><span class="p">)</span>  <span class="c1"># finderInfo[1]</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mh">0x464</span><span class="p">)</span>      <span class="c1">#</span>
+        <span class="n">img</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">dirdata</span><span class="p">)</span>   <span class="c1"># finderInfo[5]</span></div>
+
+
+<div class="viewcode-block" id="mkefidisk">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkefiboot.mkefidisk">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mkefidisk</span><span class="p">(</span><span class="n">efiboot</span><span class="p">,</span> <span class="n">outfile</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;Make a bootable EFI disk image out of the given EFI boot image.&#39;&#39;&#39;</span>
+    <span class="c1"># pjones sez: &quot;17408 is the size of the GPT tables parted creates,</span>
+    <span class="c1">#              but there are two of them.&quot;</span>
+    <span class="n">partsize</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getsize</span><span class="p">(</span><span class="n">efiboot</span><span class="p">)</span> <span class="o">+</span> <span class="mi">17408</span> <span class="o">*</span> <span class="mi">2</span>
+    <span class="n">disksize</span> <span class="o">=</span> <span class="n">round_to_blocks</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">17408</span> <span class="o">+</span> <span class="n">partsize</span><span class="p">,</span> <span class="mi">512</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">LoopDev</span><span class="p">(</span><span class="n">outfile</span><span class="p">,</span> <span class="n">disksize</span><span class="p">)</span> <span class="k">as</span> <span class="n">loopdev</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">DMDev</span><span class="p">(</span><span class="n">loopdev</span><span class="p">,</span> <span class="n">disksize</span><span class="p">)</span> <span class="k">as</span> <span class="n">dmdev</span><span class="p">:</span>
+            <span class="n">check_call</span><span class="p">([</span><span class="s2">&quot;parted&quot;</span><span class="p">,</span> <span class="s2">&quot;--script&quot;</span><span class="p">,</span> <span class="s2">&quot;/dev/mapper/</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">dmdev</span><span class="p">,</span>
+            <span class="s2">&quot;mklabel&quot;</span><span class="p">,</span> <span class="s2">&quot;gpt&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;mkpart&quot;</span><span class="p">,</span> <span class="s2">&quot;&#39;EFI System Partition&#39;&quot;</span><span class="p">,</span> <span class="s2">&quot;fat32&quot;</span><span class="p">,</span> <span class="s2">&quot;34816&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">partsize</span><span class="p">),</span>
+            <span class="s2">&quot;set&quot;</span><span class="p">,</span> <span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;boot&quot;</span><span class="p">,</span> <span class="s2">&quot;on&quot;</span><span class="p">],</span> <span class="n">stdout</span><span class="o">=</span><span class="n">PIPE</span><span class="p">,</span> <span class="n">stderr</span><span class="o">=</span><span class="n">PIPE</span><span class="p">)</span>
+            <span class="n">partdev</span> <span class="o">=</span> <span class="s2">&quot;/dev/mapper/</span><span class="si">{0}</span><span class="s2">p1&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">dmdev</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">efiboot</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">infile</span><span class="p">:</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">partdev</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">outfile</span><span class="p">:</span>
+                    <span class="n">outfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">infile</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+            <span class="n">dm_detach</span><span class="p">(</span><span class="n">dmdev</span><span class="o">+</span><span class="s2">&quot;p1&quot;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkefiboot.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Make an EFI boot image from the given directory.&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--debug&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_const&quot;</span><span class="p">,</span> <span class="n">const</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;loglevel&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">getEffectiveLevel</span><span class="p">(),</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;print debugging info&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-d&quot;</span><span class="p">,</span> <span class="s2">&quot;--disk&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;make a full EFI disk image (including partition table; requires root)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-a&quot;</span><span class="p">,</span> <span class="s2">&quot;--apple&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_const&quot;</span><span class="p">,</span> <span class="n">const</span><span class="o">=</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;imgtype&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;default&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;make an Apple EFI image (use hfs+, bless bootloader; requires root)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-l&quot;</span><span class="p">,</span> <span class="s2">&quot;--label&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;EFI&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;filesystem label to use (default: </span><span class="si">%(default)s</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-i&quot;</span><span class="p">,</span> <span class="s2">&quot;--icon&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;ICONFILE&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;icon file to include (for Apple EFI image)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-n&quot;</span><span class="p">,</span> <span class="s2">&quot;--diskname&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;DISKNAME&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;disk name image to include (for Apple EFI image)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-p&quot;</span><span class="p">,</span> <span class="s2">&quot;--product&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;PRODUCT&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;product name to use (for Apple EFI image)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;bootdir&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;EFIBOOTDIR&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;input directory (will become /EFI/BOOT in the image)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;outfile&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;OUTPUTFILE&quot;</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;output file to write&quot;</span><span class="p">)</span>
+    <span class="n">opt</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="c1"># logging</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">opt</span><span class="o">.</span><span class="n">loglevel</span><span class="p">)</span>
+    <span class="c1"># sanity checks</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">opt</span><span class="o">.</span><span class="n">bootdir</span><span class="p">):</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> is not a directory&quot;</span> <span class="o">%</span> <span class="n">opt</span><span class="o">.</span><span class="n">bootdir</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">getuid</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">imgtype</span> <span class="o">==</span> <span class="s2">&quot;apple&quot;</span><span class="p">:</span>
+            <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;--apple requires root permissions&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">disk</span><span class="p">:</span>
+            <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;--disk requires root permissions&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">icon</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">opt</span><span class="o">.</span><span class="n">imgtype</span> <span class="o">==</span> <span class="s2">&quot;apple&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Warning: --icon is only useful for Apple EFI images&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">diskname</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">opt</span><span class="o">.</span><span class="n">imgtype</span> <span class="o">==</span> <span class="s2">&quot;apple&quot;</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Warning: --diskname is only useful for Apple EFI images&quot;</span><span class="p">)</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">opt</span><span class="p">)</span>
+    <span class="c1"># do the thing!</span>
+    <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">imgtype</span> <span class="o">==</span> <span class="s2">&quot;apple&quot;</span><span class="p">:</span>
+        <span class="n">mkmacboot</span><span class="p">(</span><span class="n">opt</span><span class="o">.</span><span class="n">bootdir</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">outfile</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">icon</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">product</span><span class="p">,</span>
+                  <span class="n">opt</span><span class="o">.</span><span class="n">diskname</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mkefiboot</span><span class="p">(</span><span class="n">opt</span><span class="o">.</span><span class="n">bootdir</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">outfile</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">opt</span><span class="o">.</span><span class="n">disk</span><span class="p">:</span>
+        <span class="n">efiboot</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;mkefiboot.&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">opt</span><span class="o">.</span><span class="n">outfile</span><span class="p">,</span> <span class="n">efiboot</span><span class="p">)</span>
+        <span class="n">mkefidisk</span><span class="p">(</span><span class="n">efiboot</span><span class="p">,</span> <span class="n">opt</span><span class="o">.</span><span class="n">outfile</span><span class="p">)</span></div>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Red Hat, Inc..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

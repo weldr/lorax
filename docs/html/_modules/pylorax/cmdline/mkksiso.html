@@ -1,0 +1,820 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pylorax.cmdline.mkksiso &mdash; Lorax 46.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=03cfa1a5" />
+
+  
+      <script src="../../../_static/documentation_options.js?v=dc6f3965"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Lorax
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html">Introduction to Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../intro.html#before-lorax">Before Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../lorax.html">Lorax</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../livemedia-creator.html">livemedia-creator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../mkksiso.html">mkksiso</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../product-images.html">Product and Updates Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../image-minimizer.html">image-minimizer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../modules.html">src</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Lorax</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+          <li class="breadcrumb-item"><a href="../../pylorax.html">pylorax</a></li>
+          <li class="breadcrumb-item"><a href="../cmdline.html">pylorax.cmdline</a></li>
+      <li class="breadcrumb-item active">pylorax.cmdline.mkksiso</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pylorax.cmdline.mkksiso</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/python3</span>
+<span class="c1">#</span>
+<span class="c1"># Copyright (C) 2019 Red Hat, Inc.</span>
+<span class="c1">#</span>
+<span class="c1"># This program is free software; you can redistribute it and/or modify</span>
+<span class="c1"># it under the terms of the GNU General Public License as published by</span>
+<span class="c1"># the Free Software Foundation; either version 2 of the License, or</span>
+<span class="c1"># (at your option) any later version.</span>
+<span class="c1">#</span>
+<span class="c1"># This program is distributed in the hope that it will be useful,</span>
+<span class="c1"># but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="c1"># MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="c1"># GNU General Public License for more details.</span>
+<span class="c1">#</span>
+<span class="c1"># You should have received a copy of the GNU General Public License</span>
+<span class="c1"># along with this program.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="c1">#</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">OrderedDict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">log</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shlex</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+
+<span class="c1"># Maximum filename length</span>
+<span class="n">MAX_FNAME</span> <span class="o">=</span> <span class="mi">253</span>
+
+
+<div class="viewcode-block" id="SplitCmdline">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.SplitCmdline">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">SplitCmdline</span><span class="p">(</span><span class="n">cmdline</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Split the commandline into an OrderedDict of arguments</span>
+
+<span class="sd">    If the argument appears multiple times its entry will have a list of the values,</span>
+<span class="sd">    and its position in the dictionary will be that of the first occurrence.</span>
+<span class="sd">    If the argument has no value its entry will be [None]</span>
+<span class="sd">    Arguments with a single value will be [VALUE]</span>
+
+<span class="sd">    Quotes strings are maintained, and values may contain equals signs which</span>
+<span class="sd">    will be preserved.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kernel_args</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">shlex</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">cmdline</span><span class="p">):</span>
+        <span class="k">if</span> <span class="s2">&quot;=&quot;</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+            <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">a</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kernel_args</span><span class="p">:</span>
+            <span class="n">kernel_args</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">kernel_args</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">kernel_args</span></div>
+
+
+
+<div class="viewcode-block" id="quote">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.quote">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">quote</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return a quoted string if it contains spaces.</span>
+<span class="sd">    Otherwise just return the string.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="s2">&quot; &quot;</span> <span class="ow">in</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\&quot;</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="se">\&quot;</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="n">s</span></div>
+
+
+
+<div class="viewcode-block" id="ListKernelArgs">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.ListKernelArgs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ListKernelArgs</span><span class="p">(</span><span class="n">kernel_args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return a list of quoted kernel arguments and values</span>
+
+<span class="sd">    The dictionary is the output from SplitCmdline.</span>
+<span class="sd">    Values with spaces are quoted with &quot;&quot;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">kernel_cmdline</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">vs</span> <span class="ow">in</span> <span class="n">kernel_args</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vs</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">kernel_cmdline</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">kernel_cmdline</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">quote</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">kernel_cmdline</span></div>
+
+
+
+<div class="viewcode-block" id="JoinKernelArgs">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.JoinKernelArgs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">JoinKernelArgs</span><span class="p">(</span><span class="n">kernel_args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return a string of quoted kernel arguments and values</span>
+
+<span class="sd">    The dictionary is the output from SplitCmdline.</span>
+<span class="sd">    Values with spaces are quoted with &quot;&quot;</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ListKernelArgs</span><span class="p">(</span><span class="n">kernel_args</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="AlterKernelArgs">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.AlterKernelArgs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">AlterKernelArgs</span><span class="p">(</span><span class="n">kernel_args</span><span class="p">,</span> <span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Modify the kernel argument OrderedDict</span>
+
+<span class="sd">    This first removes all arguments listed in rm_args. It will ignore</span>
+<span class="sd">    arguments that are not present.</span>
+
+<span class="sd">    It then extends the arguments listed in the add_args dictionary if they are</span>
+<span class="sd">    already present, otherwise it adds them to kernel_args</span>
+
+<span class="sd">    It returns the modified kernel_args OrderedDict.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Remove arguments</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">rm_args</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kernel_args</span><span class="p">:</span>
+            <span class="k">del</span> <span class="n">kernel_args</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+
+    <span class="c1"># Add new arguments and update existing ones</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">vs</span> <span class="ow">in</span> <span class="n">add_args</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kernel_args</span><span class="p">:</span>
+            <span class="n">kernel_args</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">vs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">kernel_args</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">vs</span>
+
+    <span class="k">return</span> <span class="n">kernel_args</span></div>
+
+
+
+<div class="viewcode-block" id="WrapKernelArgs">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.WrapKernelArgs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">WrapKernelArgs</span><span class="p">(</span><span class="n">kernel_args</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">80</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return a wordwrapped string</span>
+
+<span class="sd">    It breaks the lines at spaces inbetween commands,</span>
+<span class="sd">    preserving quoted strings verbatim.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">kernel_args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">kernel_args</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+        <span class="k">if</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">cols</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">width</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="n">result</span> <span class="o">+=</span> <span class="n">arg</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">+=</span> <span class="s2">&quot; &quot;</span> <span class="o">+</span> <span class="n">arg</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">cols</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">result</span> <span class="o">+=</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="GetISODetails">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.GetISODetails">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">GetISODetails</span><span class="p">(</span><span class="n">isopath</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Use xorriso to list the contents of the iso and get the volume id</span>
+
+<span class="sd">    Metadata about the iso is output to stderr, file listing is sent to stdout.</span>
+
+<span class="sd">    Returns a tuple of volume id, and the list of files on the iso</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;xorriso&quot;</span><span class="p">,</span> <span class="s2">&quot;-indev&quot;</span><span class="p">,</span> <span class="n">isopath</span><span class="p">,</span> <span class="s2">&quot;-pkt_output&quot;</span><span class="p">,</span> <span class="s2">&quot;on&quot;</span><span class="p">,</span> <span class="s2">&quot;-find&quot;</span><span class="p">]</span>
+    <span class="n">out</span> <span class="o">=</span>  <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;LANG&quot;</span><span class="p">:</span> <span class="s2">&quot;C&quot;</span><span class="p">})</span>
+
+    <span class="n">volid</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;Volume id&quot;</span><span class="p">):</span>
+            <span class="n">volid</span> <span class="o">=</span> <span class="n">shlex</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">volid</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">isopath</span><span class="si">}</span><span class="s2"> is missing a volume id&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Files on the iso</span>
+    <span class="c1"># The files are on stdout and are prefixed with &#39;R:1:&#39; for result lines with trailing newlines.</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">out</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;R:1:&quot;</span><span class="p">):</span>
+            <span class="n">files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">normpath</span><span class="p">(</span><span class="n">shlex</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+
+    <span class="k">return</span> <span class="n">volid</span><span class="p">,</span> <span class="n">files</span></div>
+
+
+
+<div class="viewcode-block" id="ExtractISOFiles">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.ExtractISOFiles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ExtractISOFiles</span><span class="p">(</span><span class="n">isopath</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Extract the given files (which must exist on the iso) into the temporary</span>
+<span class="sd">    directory.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># Make sure the user can write to any extracted directories using -chmod_r</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;osirrox&quot;</span><span class="p">,</span> <span class="s2">&quot;-indev&quot;</span><span class="p">,</span> <span class="n">isopath</span><span class="p">,</span> <span class="s2">&quot;-chmod_r&quot;</span><span class="p">,</span> <span class="s2">&quot;u+rwx&quot;</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="s2">&quot;--&quot;</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-extract&quot;</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">f</span><span class="p">])</span>
+    <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-rollback_end&quot;</span><span class="p">])</span>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;LANG&quot;</span><span class="p">:</span> <span class="s2">&quot;C&quot;</span><span class="p">})</span></div>
+
+
+
+<span class="c1"># From pylorax/treebuilder.py</span>
+<span class="c1"># udev whitelist: &#39;a-zA-Z0-9#+.:=@_-&#39; (see is_whitelisted in libudev-util.c)</span>
+<span class="n">udev_blacklist</span><span class="o">=</span><span class="s1">&#39; !&quot;$%&amp;</span><span class="se">\&#39;</span><span class="s1">()*,/;&lt;&gt;?[</span><span class="se">\\</span><span class="s1">]^`{|}~&#39;</span> <span class="c1"># ASCII printable, minus whitelist</span>
+<span class="n">udev_blacklist</span> <span class="o">+=</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">32</span><span class="p">))</span> <span class="c1"># ASCII non-printable</span>
+<div class="viewcode-block" id="udev_escape">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.udev_escape">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">udev_escape</span><span class="p">(</span><span class="n">label</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Escape the volume id label characters so they can be used on the ISO</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">label</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="n">ch</span> <span class="k">if</span> <span class="n">ch</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">udev_blacklist</span> <span class="k">else</span> <span class="s1">&#39;</span><span class="se">\\</span><span class="s1">x</span><span class="si">%02x</span><span class="s1">&#39;</span> <span class="o">%</span> <span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="CheckBigFiles">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.CheckBigFiles">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">CheckBigFiles</span><span class="p">(</span><span class="n">add_paths</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Check file size and filename length for problems</span>
+
+<span class="sd">    Returns True if any file exceeds 4GiB</span>
+<span class="sd">    Raises a RuntimeError if any filename is longer than MAX_FNAME</span>
+<span class="sd">    This examines all the files included, so may take some time.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">big_file</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">for</span> <span class="n">src</span> <span class="ow">in</span> <span class="n">add_paths</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">top</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">src</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span> <span class="o">+</span> <span class="n">dirs</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_FNAME</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;iso contains filenames that are too long: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">f</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">stat</span><span class="p">(</span><span class="n">top</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span><span class="n">st_size</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="o">*</span><span class="mi">1024</span><span class="o">**</span><span class="mi">3</span><span class="p">:</span>
+                        <span class="n">big_file</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">src</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_FNAME</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;iso contains filenames that are too long: </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">f</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">stat</span><span class="p">(</span><span class="n">src</span><span class="p">)</span><span class="o">.</span><span class="n">st_size</span> <span class="o">&gt;=</span> <span class="mi">4</span><span class="o">*</span><span class="mi">1024</span><span class="o">**</span><span class="mi">3</span><span class="p">:</span>
+                <span class="n">big_file</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="k">return</span> <span class="n">big_file</span></div>
+
+
+
+<div class="viewcode-block" id="ImplantMD5">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.ImplantMD5">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">ImplantMD5</span><span class="p">(</span><span class="n">output_iso</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Add md5 checksums to the final iso</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;implantisomd5&quot;</span><span class="p">,</span> <span class="n">output_iso</span><span class="p">]</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cmd</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;implantisomd5 failed&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="RebuildEFIBoot">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.RebuildEFIBoot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">RebuildEFIBoot</span><span class="p">(</span><span class="n">input_iso</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    On x86 the efiboot.img needs to be rebuilt from the new /EFI/BOOT/ files</span>
+
+<span class="sd">    returns new efiboot.img file with a temporary name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tmpdir</span><span class="o">+</span><span class="s2">&quot;/EFI/BOOT&quot;</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Missing mkefiboot requirement: EFI/BOOT&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Extract the EFI directory files from the iso</span>
+    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;mkksiso-&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmpefi</span><span class="p">:</span>
+        <span class="n">ExtractISOFiles</span><span class="p">(</span><span class="n">input_iso</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;EFI&quot;</span><span class="p">],</span> <span class="n">tmpefi</span><span class="p">)</span>
+
+        <span class="c1"># Copy the modified config files over</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span><span class="n">tmpdir</span><span class="o">+</span><span class="s2">&quot;/EFI&quot;</span><span class="p">,</span> <span class="n">tmpefi</span><span class="o">+</span><span class="s2">&quot;/EFI&quot;</span><span class="p">,</span> <span class="n">dirs_exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="n">efibootimg</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;efibootimg-&quot;</span><span class="p">)</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;mkefiboot&quot;</span><span class="p">,</span> <span class="s2">&quot;--label=ANACONDA&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">log</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">level</span> <span class="o">&lt;</span> <span class="n">log</span><span class="o">.</span><span class="n">INFO</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;--debug&quot;</span><span class="p">)</span>
+        <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="n">tmpefi</span> <span class="o">+</span> <span class="s2">&quot;/EFI/BOOT&quot;</span><span class="p">,</span> <span class="n">efibootimg</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cmd</span><span class="p">))</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Running mkefiboot&quot;</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">efibootimg</span></div>
+
+
+
+<div class="viewcode-block" id="RebuildS390CDBoot">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.RebuildS390CDBoot">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">RebuildS390CDBoot</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    On s390x the cdboot.img needs to be rebuilt with the new cmdline arguments</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># First check for the needed files</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;images/kernel.img&quot;</span><span class="p">,</span> <span class="s2">&quot;images/initrd.img&quot;</span><span class="p">,</span> <span class="s2">&quot;images/cdboot.prm&quot;</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">f</span><span class="p">):</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Missing file </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+            <span class="n">missing</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Missing requirement </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">))</span>
+
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;mk-s390image&quot;</span><span class="p">,</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/images/kernel.img&quot;</span><span class="p">,</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/images/cdboot.img&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;-r&quot;</span><span class="p">,</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/images/initrd.img&quot;</span><span class="p">,</span>
+           <span class="s2">&quot;-p&quot;</span><span class="p">,</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/images/cdboot.prm&quot;</span><span class="p">]</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cmd</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">CalledProcessError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Running mk-s390image&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="GetCmdline">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.GetCmdline">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">GetCmdline</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">commands</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Get the cmdline portion of a line that starts with a command</span>
+
+<span class="sd">    returns the indented command prefix, and the cmdline.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">commands</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="c1"># The command must be the first non-whitespace word</span>
+        <span class="n">first</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">first</span> <span class="o">!=</span> <span class="n">c</span><span class="p">:</span>
+            <span class="k">continue</span>
+
+        <span class="n">indent</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">cmdline</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">indent</span><span class="o">+</span><span class="n">prefix</span><span class="p">,</span> <span class="n">cmdline</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">line</span></div>
+
+
+
+<div class="viewcode-block" id="EditIsolinux">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.EditIsolinux">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">EditIsolinux</span><span class="p">(</span><span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">,</span> <span class="n">replace_list</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Modify the cmdline for an isolinux.cfg</span>
+<span class="sd">    Remove args, add new arguments and change existing volid if requested</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">orig_cfg</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/isolinux/isolinux.cfg&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">orig_cfg</span><span class="p">):</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No isolinux/isolinux.cfg file found&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="c1"># Edit the config file, save the new one as .new</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">orig_cfg</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">in_fp</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">orig_cfg</span> <span class="o">+</span> <span class="s2">&quot;.new&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_fp</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">in_fp</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">from_item</span><span class="p">,</span> <span class="n">to_item</span> <span class="ow">in</span> <span class="n">replace_list</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">from_item</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+                        <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">from_item</span><span class="p">,</span> <span class="n">to_item</span><span class="p">)</span>
+                <span class="n">prefix</span><span class="p">,</span> <span class="n">cmdline</span> <span class="o">=</span> <span class="n">GetCmdline</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;append&quot;</span><span class="p">])</span>
+                <span class="k">if</span> <span class="n">prefix</span><span class="p">:</span>
+                    <span class="n">args</span> <span class="o">=</span> <span class="n">SplitCmdline</span><span class="p">(</span><span class="n">cmdline</span><span class="p">)</span>
+                    <span class="n">new_args</span> <span class="o">=</span> <span class="n">AlterKernelArgs</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">)</span>
+                    <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">prefix</span><span class="o">+</span><span class="s2">&quot; &quot;</span><span class="o">+</span><span class="n">JoinKernelArgs</span><span class="p">(</span><span class="n">new_args</span><span class="p">))</span>
+                    <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="n">out_fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">orig_cfg</span> <span class="o">+</span> <span class="s2">&quot;.new&quot;</span><span class="p">,</span> <span class="n">orig_cfg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="EditGrub2">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.EditGrub2">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">EditGrub2</span><span class="p">(</span><span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">,</span> <span class="n">replace_list</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Modify the cmdline for GRUB2 UEFI and BIOS config files</span>
+<span class="sd">    Add the new arguments and change existing volid if requested</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">grub_cfgs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;EFI/BOOT/grub.cfg&quot;</span><span class="p">,</span> <span class="s2">&quot;EFI/BOOT/BOOT.conf&quot;</span><span class="p">,</span>
+                 <span class="s2">&quot;boot/grub2/grub.cfg&quot;</span><span class="p">,</span> <span class="s2">&quot;boot/grub/grub.cfg&quot;</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">grub_cfgs</span><span class="p">):</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No grub config files found&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="k">for</span> <span class="n">cfg</span> <span class="ow">in</span> <span class="n">grub_cfgs</span><span class="p">:</span>
+        <span class="n">orig_cfg</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">cfg</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">orig_cfg</span><span class="p">):</span>
+            <span class="k">continue</span>
+
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">orig_cfg</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">in_fp</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">orig_cfg</span> <span class="o">+</span> <span class="s2">&quot;.new&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_fp</span><span class="p">:</span>
+                <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">in_fp</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">from_item</span><span class="p">,</span> <span class="n">to_item</span> <span class="ow">in</span> <span class="n">replace_list</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">from_item</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+                            <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">from_item</span><span class="p">,</span> <span class="n">to_item</span><span class="p">)</span>
+                    <span class="c1"># Some start with linux (BIOS/aarch64), others with linuxefi (x86_64)</span>
+                    <span class="n">prefix</span><span class="p">,</span> <span class="n">cmdline</span> <span class="o">=</span> <span class="n">GetCmdline</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;linuxefi&quot;</span><span class="p">,</span> <span class="s2">&quot;linux&quot;</span><span class="p">])</span>
+                    <span class="k">if</span> <span class="n">prefix</span><span class="p">:</span>
+                        <span class="n">args</span> <span class="o">=</span> <span class="n">SplitCmdline</span><span class="p">(</span><span class="n">cmdline</span><span class="p">)</span>
+                        <span class="n">new_args</span> <span class="o">=</span> <span class="n">AlterKernelArgs</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">)</span>
+                        <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">prefix</span><span class="o">+</span><span class="s2">&quot; &quot;</span><span class="o">+</span><span class="n">JoinKernelArgs</span><span class="p">(</span><span class="n">new_args</span><span class="p">))</span>
+                        <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+                <span class="n">out_fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">orig_cfg</span> <span class="o">+</span> <span class="s2">&quot;.new&quot;</span><span class="p">,</span> <span class="n">orig_cfg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="EditS390">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.EditS390">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">EditS390</span><span class="p">(</span><span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">,</span> <span class="n">replace_list</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Modify the cmdline for s390 config files</span>
+<span class="sd">    Add the new arguments and change existing volid if requested</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">s390_cfgs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;images/generic.prm&quot;</span><span class="p">,</span> <span class="s2">&quot;images/cdboot.prm&quot;</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">s390_cfgs</span><span class="p">):</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No s390 config files found&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+
+    <span class="k">for</span> <span class="n">cfg</span> <span class="ow">in</span> <span class="n">s390_cfgs</span><span class="p">:</span>
+        <span class="n">orig_cfg</span> <span class="o">=</span> <span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">cfg</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">orig_cfg</span><span class="p">):</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">&quot;No </span><span class="si">%s</span><span class="s2"> file found&quot;</span><span class="p">,</span> <span class="n">cfg</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">orig_cfg</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">in_fp</span><span class="p">:</span>
+            <span class="c1"># Read the config file and turn it into a line</span>
+            <span class="n">lines</span> <span class="o">=</span> <span class="n">in_fp</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+
+        <span class="n">cmdline</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">l</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">)</span>
+        <span class="c1"># Replace the volid</span>
+        <span class="k">for</span> <span class="n">from_item</span><span class="p">,</span> <span class="n">to_item</span> <span class="ow">in</span> <span class="n">replace_list</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">from_item</span> <span class="ow">in</span> <span class="n">cmdline</span><span class="p">:</span>
+                <span class="n">cmdline</span> <span class="o">=</span> <span class="n">cmdline</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">from_item</span><span class="p">,</span> <span class="n">to_item</span><span class="p">)</span>
+        <span class="n">args</span> <span class="o">=</span> <span class="n">SplitCmdline</span><span class="p">(</span><span class="n">cmdline</span><span class="p">)</span>
+        <span class="n">new_args</span> <span class="o">=</span> <span class="n">AlterKernelArgs</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">rm_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">)</span>
+
+        <span class="n">cmdline</span> <span class="o">=</span> <span class="n">ListKernelArgs</span><span class="p">(</span><span class="n">new_args</span><span class="p">)</span>
+
+        <span class="c1"># Write the new config file, breaking at 80 columns</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">orig_cfg</span> <span class="o">+</span> <span class="s2">&quot;.new&quot;</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">out_fp</span><span class="p">:</span>
+            <span class="n">out_fp</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">WrapKernelArgs</span><span class="p">(</span><span class="n">cmdline</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">80</span><span class="p">))</span>
+            <span class="n">out_fp</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">orig_cfg</span> <span class="o">+</span> <span class="s2">&quot;.new&quot;</span><span class="p">,</span> <span class="n">orig_cfg</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="CheckDiscinfo">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.CheckDiscinfo">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">CheckDiscinfo</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    If the ISO contains a .discinfo file, check the arch against the host arch</span>
+
+<span class="sd">    Raises a RuntimeError if the arch does not match</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1">## TODO -- is this even needed with the new method of rebuilding the iso?</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">discinfo</span> <span class="o">=</span> <span class="p">[</span><span class="n">l</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()]</span>
+
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;iso arch = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">discinfo</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;host arch = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span><span class="o">.</span><span class="n">machine</span><span class="p">)</span>
+        <span class="c1"># Allow x86_64 microarchitectures</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span><span class="o">.</span><span class="n">machine</span> <span class="o">==</span> <span class="s2">&quot;x86_64&quot;</span> <span class="ow">and</span> <span class="n">discinfo</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span><span class="o">.</span><span class="n">machine</span><span class="p">):</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span><span class="o">.</span><span class="n">machine</span> <span class="o">!=</span> <span class="n">discinfo</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;iso arch does not match the host arch.&quot;</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MakeKickstartISO">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.MakeKickstartISO">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">MakeKickstartISO</span><span class="p">(</span><span class="n">input_iso</span><span class="p">,</span> <span class="n">output_iso</span><span class="p">,</span> <span class="n">ks</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">updates_image</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">add_paths</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                    <span class="n">cmdline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">rm_args</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">new_volid</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">replace_list</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">implantmd5</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                    <span class="n">skip_efi</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">source_date_epoch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Make a kickstart ISO from a boot.iso or dvd</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">add_paths</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">add_paths</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">replace_list</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">replace_list</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="c1"># Gather information about the input iso</span>
+    <span class="n">old_volid</span><span class="p">,</span> <span class="n">files</span> <span class="o">=</span> <span class="n">GetISODetails</span><span class="p">(</span><span class="n">input_iso</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">old_volid</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">new_volid</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No volume id found, cannot create iso.&quot;</span><span class="p">)</span>
+
+    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;ISO files:&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;    </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+
+    <span class="c1"># Extract files that match the known config files.</span>
+    <span class="n">known_configs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">([</span><span class="s2">&quot;.discinfo&quot;</span><span class="p">,</span> <span class="s2">&quot;isolinux/isolinux.cfg&quot;</span><span class="p">,</span>
+                         <span class="s2">&quot;boot/grub2/grub.cfg&quot;</span><span class="p">,</span> <span class="s2">&quot;boot/grub/grub.cfg&quot;</span><span class="p">,</span>
+                         <span class="s2">&quot;EFI/BOOT/BOOT.conf&quot;</span><span class="p">,</span> <span class="s2">&quot;EFI/BOOT/grub.cfg&quot;</span><span class="p">,</span>
+                         <span class="s2">&quot;images/generic.prm&quot;</span><span class="p">,</span> <span class="s2">&quot;images/cdboot.prm&quot;</span><span class="p">,</span>
+                         <span class="s2">&quot;images/kernel.img&quot;</span><span class="p">,</span> <span class="s2">&quot;images/initrd.img&quot;</span><span class="p">])</span>
+    <span class="n">extract_files</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">files</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">known_configs</span>
+    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">&quot;mkksiso-&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmpdir</span><span class="p">:</span>
+        <span class="n">ExtractISOFiles</span><span class="p">(</span><span class="n">input_iso</span><span class="p">,</span> <span class="n">extract_files</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">)</span>
+        <span class="n">CheckDiscinfo</span><span class="p">(</span><span class="n">tmpdir</span> <span class="o">+</span> <span class="s2">&quot;/.discinfo&quot;</span><span class="p">)</span>
+        <span class="n">new_volid</span> <span class="o">=</span> <span class="n">new_volid</span> <span class="ow">or</span> <span class="n">old_volid</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Volume Id = </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">new_volid</span><span class="p">)</span>
+
+        <span class="c1"># Escape the volume ids</span>
+        <span class="n">new_volid</span> <span class="o">=</span> <span class="n">udev_escape</span><span class="p">(</span><span class="n">new_volid</span><span class="p">)</span>
+        <span class="n">old_volid</span> <span class="o">=</span> <span class="n">udev_escape</span><span class="p">(</span><span class="n">old_volid</span><span class="p">)</span>
+
+        <span class="n">remove_args</span> <span class="o">=</span> <span class="n">rm_args</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span> <span class="k">if</span> <span class="n">rm_args</span> <span class="k">else</span> <span class="p">[]</span>
+        <span class="n">add_args</span> <span class="o">=</span> <span class="n">SplitCmdline</span><span class="p">(</span><span class="n">cmdline</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">ks</span><span class="p">:</span>
+            <span class="n">add_args</span><span class="p">[</span><span class="s2">&quot;inst.ks&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;hd:LABEL=</span><span class="si">%s</span><span class="s2">:/</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">new_volid</span> <span class="ow">or</span> <span class="n">old_volid</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">ks</span><span class="p">))]</span>
+            <span class="n">add_paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ks</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">updates_image</span><span class="p">:</span>
+            <span class="n">add_args</span><span class="p">[</span><span class="s2">&quot;inst.updates&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;hd:LABEL=</span><span class="si">%s</span><span class="s2">:/</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">new_volid</span> <span class="ow">or</span> <span class="n">old_volid</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">updates_image</span><span class="p">))]</span>
+            <span class="n">add_paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">updates_image</span><span class="p">)</span>
+
+        <span class="n">replace_list</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">old_volid</span><span class="p">,</span> <span class="n">new_volid</span><span class="p">))</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">replace_list</span><span class="p">)</span>
+        <span class="c1"># Add kickstart command and optionally change the volid of the available config files</span>
+        <span class="n">EditIsolinux</span><span class="p">(</span><span class="n">remove_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">,</span> <span class="n">replace_list</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">)</span>
+        <span class="n">EditGrub2</span><span class="p">(</span><span class="n">remove_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">,</span> <span class="n">replace_list</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">)</span>
+        <span class="n">EditS390</span><span class="p">(</span><span class="n">remove_args</span><span class="p">,</span> <span class="n">add_args</span><span class="p">,</span> <span class="n">replace_list</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span><span class="o">.</span><span class="n">machine</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;s390&quot;</span><span class="p">):</span>
+            <span class="n">RebuildS390CDBoot</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">)</span>
+
+        <span class="c1"># If this is a UEFI iso, rebuild the efiboot.img file and put it in /efiboot.img</span>
+        <span class="n">efibootimg</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">skip_efi</span> <span class="ow">and</span> <span class="p">(</span><span class="s2">&quot;EFI/BOOT/grub.cfg&quot;</span> <span class="ow">in</span> <span class="n">files</span> <span class="ow">or</span> <span class="s2">&quot;EFI/BOOT/BOOT.conf&quot;</span> <span class="ow">in</span> <span class="n">files</span><span class="p">):</span>
+            <span class="n">efibootimg</span> <span class="o">=</span> <span class="n">RebuildEFIBoot</span><span class="p">(</span><span class="n">input_iso</span><span class="p">,</span> <span class="n">tmpdir</span><span class="p">)</span>
+
+        <span class="c1"># Build the command to rebuild the iso with the changes and additions</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;xorriso&quot;</span><span class="p">,</span> <span class="s2">&quot;-indev&quot;</span><span class="p">,</span> <span class="n">input_iso</span><span class="p">,</span> <span class="s2">&quot;-outdev&quot;</span><span class="p">,</span> <span class="n">output_iso</span><span class="p">,</span> <span class="s2">&quot;-boot_image&quot;</span><span class="p">,</span> <span class="s2">&quot;any&quot;</span><span class="p">,</span> <span class="s2">&quot;replay&quot;</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">new_volid</span> <span class="o">!=</span> <span class="n">old_volid</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-volid&quot;</span><span class="p">,</span> <span class="n">new_volid</span><span class="p">])</span>
+
+        <span class="c1"># Replace the embedded efiboot.img on partition 2</span>
+        <span class="k">if</span> <span class="n">efibootimg</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-append_partition&quot;</span><span class="p">,</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span> <span class="s2">&quot;C12A7328-F81F-11D2-BA4B-00A0C93EC93B&quot;</span><span class="p">,</span> <span class="n">efibootimg</span><span class="o">.</span><span class="n">name</span><span class="p">])</span>
+
+        <span class="c1"># Update the config files that were extracted and modified</span>
+        <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span> <span class="n">topdown</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+            <span class="n">isoroot</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+                <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-update&quot;</span><span class="p">,</span> <span class="n">root</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">f</span><span class="p">,</span> <span class="n">isoroot</span> <span class="o">+</span> <span class="s2">&quot;/&quot;</span> <span class="o">+</span> <span class="n">f</span><span class="p">])</span>
+
+        <span class="c1"># Add the kickstart and the new files and directories</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">add_paths</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-map&quot;</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">p</span><span class="p">)])</span>
+
+        <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;LANG&quot;</span><span class="p">:</span> <span class="s2">&quot;C&quot;</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">source_date_epoch</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-alter_date_r&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;=&quot;</span><span class="o">+</span><span class="n">source_date_epoch</span><span class="p">,</span> <span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="s2">&quot;--&quot;</span><span class="p">])</span>
+            <span class="n">env</span><span class="p">[</span><span class="s2">&quot;SOURCE_DATE_EPOCH&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">source_date_epoch</span>
+
+        <span class="n">check_paths</span> <span class="o">=</span> <span class="n">add_paths</span>
+        <span class="k">if</span> <span class="n">CheckBigFiles</span><span class="p">(</span><span class="n">check_paths</span><span class="p">):</span>
+            <span class="k">if</span> <span class="s2">&quot;-as&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">:</span>
+                <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-as&quot;</span><span class="p">,</span> <span class="s2">&quot;mkisofs&quot;</span><span class="p">])</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-iso-level&quot;</span><span class="p">,</span> <span class="s2">&quot;3&quot;</span><span class="p">])</span>
+
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">uname</span><span class="p">()</span><span class="o">.</span><span class="n">machine</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;ppc64le&quot;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="s2">&quot;-as&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">:</span>
+                <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-as&quot;</span><span class="p">,</span> <span class="s2">&quot;mkisofs&quot;</span><span class="p">])</span>
+            <span class="n">cmd</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;-U&quot;</span><span class="p">])</span>
+
+        <span class="c1">## NOTE: If any xorriso commands need to be added after this they need</span>
+        <span class="c1">##       to be preceeded by an &#39;--&#39; entry to exit the &#39;-as mkisofs&#39; mode</span>
+
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Running: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cmd</span><span class="p">))</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="n">env</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">implantmd5</span><span class="p">:</span>
+        <span class="n">ImplantMD5</span><span class="p">(</span><span class="n">output_iso</span><span class="p">)</span>
+
+    <span class="c1"># Generate a report of the layout of the new iso</span>
+    <span class="k">if</span> <span class="n">log</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">level</span> <span class="o">&lt;</span> <span class="n">log</span><span class="o">.</span><span class="n">INFO</span><span class="p">:</span>
+        <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;xorriso&quot;</span><span class="p">,</span> <span class="s2">&quot;-indev&quot;</span><span class="p">,</span> <span class="n">output_iso</span><span class="p">,</span> <span class="s2">&quot;-report_el_torito&quot;</span><span class="p">,</span> <span class="s2">&quot;plain&quot;</span><span class="p">,</span> <span class="s2">&quot;-report_system_area&quot;</span><span class="p">,</span> <span class="s2">&quot;plain&quot;</span><span class="p">]</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">&quot;Running: </span><span class="si">%s</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cmd</span><span class="p">))</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">env</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;LANG&quot;</span><span class="p">:</span> <span class="s2">&quot;C&quot;</span><span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="setup_arg_parser">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.setup_arg_parser">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_arg_parser</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot; Return argparse.Parser object of cmdline.&quot;&quot;&quot;</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">&quot;Add a kickstart and files to an iso&quot;</span><span class="p">)</span>
+
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-a&quot;</span><span class="p">,</span> <span class="s2">&quot;--add&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;append&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;add_paths&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[],</span>
+                        <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;File or directory to add to ISO (may be used multiple times)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-c&quot;</span><span class="p">,</span> <span class="s2">&quot;--cmdline&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;cmdline&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;CMDLINE&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Arguments to add to kernel cmdline&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-r&quot;</span><span class="p">,</span> <span class="s2">&quot;--rm-args&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;rm_args&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;ARGS&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Space separated list of arguments to remove from the kernel cmdline&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--debug&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_const&quot;</span><span class="p">,</span> <span class="n">const</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">,</span>
+                        <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;loglevel&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">log</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;print debugging info&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--no-md5sum&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_false&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Do not run implantisomd5 on the ouput iso&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--ks&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;KICKSTART&quot;</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Optional kickstart to add to the ISO (adding inst.ks automatically)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-u&quot;</span><span class="p">,</span> <span class="s2">&quot;--updates&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;IMAGE&quot;</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Optional updates image to add to the ISO (adding inst.updates automatically)&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-V&quot;</span><span class="p">,</span> <span class="s2">&quot;--volid&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;volid&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Set the ISO volume id, defaults to input&#39;s&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;-R&quot;</span><span class="p">,</span> <span class="s2">&quot;--replace&quot;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;append&quot;</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;FROM&quot;</span><span class="p">,</span> <span class="s2">&quot;TO&quot;</span><span class="p">),</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Replace string in grub.cfg. Can be used multiple times&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--skip-mkefiboot&quot;</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span> <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;skip_efi&quot;</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Skip running mkefiboot&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--tmp&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Top level temporary directory&quot;</span><span class="p">)</span>
+
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;ks_pos&quot;</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;?&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span> <span class="n">metavar</span><span class="o">=</span><span class="s2">&quot;KICKSTART&quot;</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Optional kickstart to add to the ISO&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;input_iso&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;ISO to modify&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;output_iso&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Full pathname of iso to be created&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">parser</span></div>
+
+
+
+<div class="viewcode-block" id="main">
+<a class="viewcode-back" href="../../../pylorax.cmdline.html#pylorax.cmdline.mkksiso.main">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">setup_arg_parser</span><span class="p">()</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%(levelname)s</span><span class="s1">:</span><span class="si">%(message)s</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">loglevel</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;xorriso&quot;</span><span class="p">,</span> <span class="s2">&quot;osirrox&quot;</span><span class="p">]:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> binary is missing&quot;</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+                <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="n">args</span><span class="o">.</span><span class="n">input_iso</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="o">.</span><span class="n">add_paths</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">ks</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">ks_pos</span><span class="p">:</span>
+            <span class="n">files</span> <span class="o">+=</span> <span class="p">[</span><span class="n">args</span><span class="o">.</span><span class="n">ks</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">ks_pos</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> is missing&quot;</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+                <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">output_iso</span><span class="p">):</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">%s</span><span class="s2"> already exists&quot;</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">output_iso</span><span class="p">)</span>
+            <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="s2">&quot;=&quot;</span> <span class="ow">in</span> <span class="n">args</span><span class="o">.</span><span class="n">rm_args</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;--rm-args should only list the arguments to remove, not values&quot;</span><span class="p">)</span>
+            <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">ks</span> <span class="ow">and</span> <span class="n">args</span><span class="o">.</span><span class="n">ks_pos</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Use either --ks KICKSTART or positional KICKSTART but not both&quot;</span><span class="p">)</span>
+            <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">([</span><span class="n">args</span><span class="o">.</span><span class="n">ks</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">ks_pos</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">updates</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">add_paths</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">cmdline</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">rm_args</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">volid</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">replace</span><span class="p">]):</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;Nothing to do - pass one or more of --ks, --updates, --add, --cmdline, --rm-args, --volid, --replace&quot;</span><span class="p">)</span>
+            <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">tmp</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">tmp</span><span class="p">):</span>
+                <span class="n">tempfile</span><span class="o">.</span><span class="n">tempdir</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">tmp</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">&quot;--tmp directory </span><span class="si">%s</span><span class="s2"> is missing&quot;</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">tmp</span><span class="p">)</span>
+                <span class="n">errors</span> <span class="o">=</span> <span class="kc">True</span>
+
+        <span class="k">if</span> <span class="n">errors</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;Problems running </span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+        <span class="n">remove_args</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">rm_args</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">ks</span> <span class="ow">and</span> <span class="s2">&quot;inst.ks&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">remove_args</span><span class="p">:</span>
+            <span class="c1"># Add inst.ks to the list of args to remove so that any previous use is overriden</span>
+            <span class="n">remove_args</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;inst.ks &quot;</span> <span class="o">+</span> <span class="n">remove_args</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+        <span class="n">MakeKickstartISO</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input_iso</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">output_iso</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">ks</span> <span class="ow">or</span> <span class="n">args</span><span class="o">.</span><span class="n">ks_pos</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">updates</span><span class="p">,</span>
+                         <span class="n">args</span><span class="o">.</span><span class="n">add_paths</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">cmdline</span><span class="p">,</span> <span class="n">remove_args</span><span class="p">,</span>
+                         <span class="n">args</span><span class="o">.</span><span class="n">volid</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">replace</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">no_md5sum</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">skip_efi</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s2">&quot;SOURCE_DATE_EPOCH&quot;</span><span class="p">))</span>
+    <span class="k">except</span> <span class="ne">RuntimeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
+        <span class="k">return</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="mi">0</span></div>
+
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Red Hat, Inc..</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

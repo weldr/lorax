@@ -22,9 +22,8 @@ Contents:
 Documentation for other Lorax Branches
 ======================================
 
-* `Fedora 40 <f40-branch/>`_
-* `Fedora 39 <f39-branch/>`_
-* `Fedora 38 <f38-branch/>`_
+* `Fedora 45 <f45-branch/>`_
+* `Fedora 44 <f44-branch/>`_
 
 Indices and tables
 ==================

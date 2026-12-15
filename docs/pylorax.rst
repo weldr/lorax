@@ -1,6 +1,14 @@
 pylorax package
 ===============
 
+Subpackages
+-----------
+
+.. toctree::
+   :maxdepth: 4
+
+   pylorax.cmdline
+
 Submodules
 ----------
 
@@ -9,149 +17,141 @@ pylorax.base module
 
 .. automodule:: pylorax.base
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.buildstamp module
 -------------------------
 
 .. automodule:: pylorax.buildstamp
    :members:
-   :undoc-members:
    :show-inheritance:
-
-pylorax.cmdline module
-----------------------
-
-.. automodule:: pylorax.cmdline
-   :members:
    :undoc-members:
-   :show-inheritance:
 
 pylorax.creator module
 ----------------------
 
 .. automodule:: pylorax.creator
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.decorators module
 -------------------------
 
 .. automodule:: pylorax.decorators
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.discinfo module
 -----------------------
 
 .. automodule:: pylorax.discinfo
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.dnfbase module
 ----------------------
 
 .. automodule:: pylorax.dnfbase
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.dnfhelper module
 ------------------------
 
 .. automodule:: pylorax.dnfhelper
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.executils module
 ------------------------
 
 .. automodule:: pylorax.executils
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.imgutils module
 -----------------------
 
 .. automodule:: pylorax.imgutils
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.installer module
 ------------------------
 
 .. automodule:: pylorax.installer
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.ltmpl module
 --------------------
 
 .. automodule:: pylorax.ltmpl
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.monitor module
 ----------------------
 
 .. automodule:: pylorax.monitor
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.mount module
 --------------------
 
 .. automodule:: pylorax.mount
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.output module
 ---------------------
 
 .. automodule:: pylorax.output
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.sysutils module
 -----------------------
 
 .. automodule:: pylorax.sysutils
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.treebuilder module
 --------------------------
 
 .. automodule:: pylorax.treebuilder
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 pylorax.treeinfo module
 -----------------------
 
 .. automodule:: pylorax.treeinfo
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
 
 Module contents
 ---------------
 
 .. automodule:: pylorax
    :members:
-   :undoc-members:
    :show-inheritance:
+   :undoc-members:
